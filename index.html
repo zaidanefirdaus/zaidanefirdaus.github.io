@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus &mdash; Portofolio Frontend</title>
+  <title>Zaidane Firdaus &mdash; Portofolio Graphic Designer</title>
   <style>
     :root {
       --bg: #002941;
       --text: #b6dfed;
       --accent: #fd6e6e;
-      --card: rgba(182, 223, 237, 0.04);
-      --border: rgba(182, 223, 237, 0.16);
+      --card: rgba(182, 223, 237, 0.05);
+      --border: rgba(182, 223, 237, 0.18);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +25,7 @@
     
     /* Navigation */
     .nav-bar {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -39,7 +39,7 @@
     }
     .nav-logo {
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.02em;
@@ -62,9 +62,9 @@
       color: var(--accent);
     }
 
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; }
 
-    /* Bold Hero */
+    /* Hero Section */
     header.hero {
       padding: 96px 0 64px 0;
       max-width: 840px;
@@ -82,7 +82,7 @@
       letter-spacing: 0.08em;
     }
     h1 {
-      font-size: 3.5rem;
+      font-size: 3.6rem;
       margin-bottom: 20px;
       line-height: 1.1;
       font-weight: 900;
@@ -130,7 +130,7 @@
       border-color: var(--text);
     }
 
-    /* Horizontal Dividing Strip */
+    /* Dividing Strip */
     .divider-strip {
       margin: 64px 0;
       border-top: 1px solid var(--border);
@@ -153,13 +153,13 @@
     /* Sections */
     section { margin: 80px 0; }
     h2 {
-      font-size: 2rem;
+      font-size: 2.2rem;
       margin-bottom: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    /* Skills List */
+    /* Expertise List */
     .skills-list {
       display: flex;
       flex-wrap: wrap;
@@ -169,62 +169,99 @@
     .skill-item {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 12px 20px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       cursor: default;
     }
 
-    /* Clean Grid Section */
-    .grid-3 {
+    /* Project Gallery Grid (3 Columns for Graphic Design) */
+    .project-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 32px;
     }
-    @media (max-width: 860px) {
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 2.6rem; }
+    @media (max-width: 960px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 2.8rem; }
     }
-    @media (max-width: 580px) {
-      .grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .project-grid { grid-template-columns: 1fr; }
     }
 
-    .card {
+    .project-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 32px 28px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
+    .project-card:hover {
       transform: translateY(-4px);
       border-color: var(--accent);
     }
-    .card-content h3 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      color: var(--text);
-      font-weight: 700;
+
+    /* Image Slot for Graphic Design Projects */
+    .project-img-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: rgba(182, 223, 237, 0.08);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
     }
-    .card-content p {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 24px;
-      line-height: 1.6;
+    .project-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .card-meta {
+    .placeholder-text {
+      font-size: 13px;
+      opacity: 0.6;
+      border: 1px dashed var(--border);
+      padding: 12px 20px;
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .project-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    .project-category {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 700;
     }
-    .card-link {
+    .project-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .project-desc {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .project-link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
@@ -233,19 +270,19 @@
       align-items: center;
       gap: 6px;
     }
-    .card-link:hover { text-decoration: underline; }
+    .project-link:hover { text-decoration: underline; }
 
     /* Closing CTA Block */
     .cta-banner {
       background: linear-gradient(135deg, rgba(253, 110, 110, 0.08), rgba(182, 223, 237, 0.04));
       border: 1px solid var(--accent);
       border-radius: 16px;
-      padding: 56px 48px;
+      padding: 60px 48px;
       text-align: center;
       margin-top: 100px;
     }
     .cta-banner h2 {
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       margin-bottom: 16px;
       font-weight: 900;
       letter-spacing: -0.02em;
@@ -298,92 +335,167 @@
     <a href="#" class="nav-logo">Zaidane Firdaus</a>
     <ul class="nav-links">
       <li><a href="#keahlian">Keahlian</a></li>
-      <li><a href="#karya">Karya</a></li>
+      <li><a href="#karya">Galeri Karya</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
   </nav>
 
   <div class="container">
     <header class="hero">
-      <span class="badge">Portofolio &middot; 2026</span>
-      <h1>Membangun antarmuka web yang <span>bersih dan fungsional</span>.</h1>
+      <span class="badge">Graphic Designer &middot; Portofolio Visual</span>
+      <h1>Merancang identitas, poster, dan karya visual dengan <span>karakter kuat</span>.</h1>
       <p class="lead">
-        Fokus pada kode HTML dan CSS yang terstruktur, tata letak responsif yang handal, serta pengalaman pengguna yang nyata tanpa elemen berlebihan.
+        Selamat datang di ruang pamer proyek desain grafis saya. Kumpulan karya visual mulai dari identitas merek, desain editorial, hingga eksplorasi poster.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="#karya">Lihat Daftar Karya</a>
-        <a class="btn btn-secondary" href="#kontak">Kirim Pesan</a>
+        <a class="btn" href="#karya">Lihat Galeri Karya</a>
+        <a class="btn btn-secondary" href="#kontak">Hubungi Saya</a>
       </div>
     </header>
 
-    <!-- Horizontal Dividing Strip -->
+    <!-- Dividing Strip -->
     <div class="divider-strip">
-      <span>Fokus: <strong>Struktur Kode yang Rapi</strong></span>
-      <span>Desain Responsif &middot; Aksesibilitas</span>
-      <span>Tanpa Animasi Berlebih</span>
+      <span>Fokus Desain: <strong>Identitas &amp; Tata Letak</strong></span>
+      <span>Karya Visual &middot; Kurasi Proyek</span>
+      <span>Estetika Fungsional</span>
     </div>
 
     <section id="keahlian" aria-labelledby="heading-keahlian">
-      <h2 id="heading-keahlian">Keahlian Utama</h2>
+      <h2 id="heading-keahlian">Keahlian &amp; Fokus Visual</h2>
       <ul class="skills-list" role="list">
-        <li class="skill-item">Frontend Development</li>
-        <li class="skill-item">Sistem Komponen UI</li>
-        <li class="skill-item">HTML & CSS Semantik</li>
-        <li class="skill-item">Tata Letak Responsif</li>
-        <li class="skill-item">Aksesibilitas Web (WCAG)</li>
+        <li class="skill-item">Brand Identity &amp; Logo Design</li>
+        <li class="skill-item">Editorial &amp; Publication Layout</li>
+        <li class="skill-item">Poster &amp; Print Design</li>
+        <li class="skill-item">Typography &amp; Custom Lettering</li>
+        <li class="skill-item">Digital Imaging &amp; Illustration</li>
       </ul>
     </section>
 
-    <!-- Horizontal Dividing Strip -->
+    <!-- Dividing Strip -->
     <div class="divider-strip">
-      <span>Proyek & Catatan Koding</span>
-      <span>Eksplorasi Antarmuka</span>
+      <span>Arsip Proyek &middot; Galeri Utama</span>
+      <span>Unggah Gambar Proyek Anda di Sini</span>
     </div>
 
     <section id="karya" aria-labelledby="heading-karya">
-      <h2 id="heading-karya">Karya Terpilih</h2>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">Sistem UI &middot; 2026</div>
-            <h3>Komponen Modular</h3>
-            <p>Penyusunan pustaka komponen antarmuka yang konsisten dan dapat digunakan kembali untuk mempercepat pembuatan halaman web.</p>
+      <h2 id="heading-karya">Galeri Proyek</h2>
+      <div class="project-grid">
+        
+        <!-- Proyek 1 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- 
+              PETUNJUK UPLOAD GAMBAR:
+              Ganti komentar di bawah dengan tag <img> Anda, contoh:
+              <img src="assets/project-1.jpg" alt="Deskripsi Proyek 1" width="800" height="600" />
+            -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 1 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
           </div>
-          <a href="https://github.com/zaidanefirdaus" class="card-link" target="_blank" rel="noopener noreferrer">Lihat di GitHub &rarr;</a>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Brand Identity &middot; 2026</div>
+              <h3 class="project-title">Judul Proyek Pertama</h3>
+              <p class="project-desc">Deskripsi singkat mengenai konsep desain, filosofi bentuk, atau palet warna yang digunakan pada proyek ini.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">Arsitektur &middot; 2025</div>
-            <h3>Optimasi Navigasi</h3>
-            <p>Penyederhanaan alur navigasi dan perbaikan struktur tata letak agar informasi dapat ditemukan dengan cepat dan akurat.</p>
+        <!-- Proyek 2 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- <img src="assets/project-2.jpg" alt="Deskripsi Proyek 2" width="800" height="600" /> -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 2 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
           </div>
-          <a href="https://github.com/zaidanefirdaus" class="card-link" target="_blank" rel="noopener noreferrer">Lihat di GitHub &rarr;</a>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Editorial Design &middot; 2025</div>
+              <h3 class="project-title">Judul Proyek Kedua</h3>
+              <p class="project-desc">Catatan tentang tata letak halaman, pemilihan tipografi, dan ritme visual dalam publikasi cetak.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">Aksesibilitas &middot; 2025</div>
-            <h3>Audit Kepatuhan WCAG</h3>
-            <p>Penerapan standar aksesibilitas web, mencakup navigasi papan ketik yang runut dan perbaikan kontras warna teks.</p>
+        <!-- Proyek 3 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- <img src="assets/project-3.jpg" alt="Deskripsi Proyek 3" width="800" height="600" /> -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 3 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
           </div>
-          <a href="https://github.com/zaidanefirdaus" class="card-link" target="_blank" rel="noopener noreferrer">Lihat di GitHub &rarr;</a>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Poster &amp; Print &middot; 2025</div>
+              <h3 class="project-title">Judul Proyek Ketiga</h3>
+              <p class="project-desc">Eksplorasi visual eksperimental dengan penekanan pada kontras warna, komposisi, dan pesan utama.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
         </article>
+
+        <!-- Proyek 4 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- <img src="assets/project-4.jpg" alt="Deskripsi Proyek 4" width="800" height="600" /> -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 4 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Typography &middot; 2024</div>
+              <h3 class="project-title">Judul Proyek Keempat</h3>
+              <p class="project-desc">Eksplorasi pembuatan huruf kustom atau penerapan hierarki tipografi yang kuat pada media promosi.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Proyek 5 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- <img src="assets/project-5.jpg" alt="Deskripsi Proyek 5" width="800" height="600" /> -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 5 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Packaging &middot; 2024</div>
+              <h3 class="project-title">Judul Proyek Kelima</h3>
+              <p class="project-desc">Perancangan kemasan produk yang menggabungkan fungsi proteksi dengan estetika visual di rak pajang.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Proyek 6 -->
+        <article class="project-card">
+          <div class="project-img-slot">
+            <!-- <img src="assets/project-6.jpg" alt="Deskripsi Proyek 6" width="800" height="600" /> -->
+            <div class="placeholder-text">[ Unggah Gambar Proyek 6 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-category">Illustration &middot; 2024</div>
+              <h3 class="project-title">Judul Proyek Keenam</h3>
+              <p class="project-desc">Karya ilustrasi digital personal atau komersial dengan fokus pada gaya garis dan pemilihan palet warna.</p>
+            </div>
+            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+        </article>
+
       </div>
     </section>
 
     <!-- Closing CTA Block -->
     <section id="kontak">
       <div class="cta-banner">
-        <h2>Ingin berdiskusi atau berkolaborasi?</h2>
-        <p>Saya terbuka untuk kesempatan kolaborasi pengembangan web dan diskusi seputar rekayasa antarmuka.</p>
-        <a href="mailto:zaidane@example.com" class="btn">Kirim Email Langsung</a>
+        <h2>Punya proyek desain atau kolaborasi kreatif?</h2>
+        <p>Mari diskusikan kebutuhan branding, materi cetak, atau identitas visual untuk proyek Anda berikutnya.</p>
+        <a href="mailto:zaidane@example.com" class="btn">Kirim Email Sekarang</a>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Dibangun dengan kode bersih
+        &copy; 2026 Zaidane Firdaus &middot; Graphic Designer &amp; Visual Creator
       </div>
       <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
         Kembali ke Atas &uarr;
