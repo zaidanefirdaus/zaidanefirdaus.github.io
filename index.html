@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus &mdash; Portofolio & Editorial</title>
+  <title>Zaidane Firdaus &mdash; Portofolio & Sistem Antarmuka</title>
   <style>
     :root {
       --bg: #002941;
       --text: #b6dfed;
       --accent: #fd6e6e;
       --card: rgba(182, 223, 237, 0.04);
-      --border: rgba(182, 223, 237, 0.14);
+      --border: rgba(182, 223, 237, 0.16);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,14 +38,15 @@
       z-index: 100;
     }
     .nav-logo {
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-weight: 800;
+      font-size: 1.15rem;
       color: var(--text);
       text-decoration: none;
+      letter-spacing: -0.02em;
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 28px;
       list-style: none;
     }
     .nav-links a {
@@ -53,7 +54,8 @@
       text-decoration: none;
       font-size: 14px;
       opacity: 0.8;
-      transition: opacity 0.2s;
+      font-weight: 500;
+      transition: opacity 0.2s, color 0.2s;
     }
     .nav-links a:hover, .nav-links a:focus {
       opacity: 1;
@@ -62,10 +64,10 @@
 
     .container { max-width: 1100px; margin: 0 auto; }
 
-    /* Hero */
+    /* Bold Hero (SnapFigma rhythm adapted) */
     header.hero {
       padding: 96px 0 64px 0;
-      max-width: 800px;
+      max-width: 840px;
     }
     .badge {
       display: inline-block;
@@ -73,28 +75,34 @@
       color: var(--bg);
       font-weight: 700;
       font-size: 12px;
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
     }
     h1 {
-      font-size: 3.2rem;
-      margin-bottom: 16px;
-      line-height: 1.15;
-      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    h1 span {
+      color: var(--accent);
     }
     p.lead {
       font-size: 1.25rem;
       opacity: 0.9;
-      margin-bottom: 32px;
-      max-width: 680px;
+      margin-bottom: 36px;
+      max-width: 700px;
+      line-height: 1.5;
     }
     .hero-actions {
       display: flex;
       gap: 16px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .btn {
       display: inline-block;
@@ -102,7 +110,7 @@
       color: var(--bg);
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 14px 28px;
       border-radius: 8px;
       transition: opacity 0.2s, transform 0.1s;
       cursor: pointer;
@@ -122,52 +130,53 @@
       border-color: var(--text);
     }
 
-    /* Scroll Cue */
-    .scroll-cue {
-      margin-top: 48px;
-      font-size: 13px;
-      opacity: 0.6;
+    /* Horizontal Dividing Strip */
+    .divider-strip {
+      margin: 64px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    .scroll-cue::after {
-      content: "↓";
-      font-size: 16px;
-      animation: bounce 1.5s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
+    .divider-strip span strong {
+      color: var(--accent);
     }
 
     /* Sections */
-    section { margin-top: 80px; }
+    section { margin: 80px 0; }
     h2 {
-      font-size: 1.8rem;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      font-size: 2rem;
+      margin-bottom: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    /* Skills */
+    /* Skills List */
     .skills-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       list-style: none;
     }
     .skill-item {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: default;
     }
 
-    /* 3-Column Portfolio Grid */
+    /* Clean List / Grid Section (Deliverables / Works) */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -175,7 +184,7 @@
     }
     @media (max-width: 860px) {
       .grid-3 { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 2.5rem; }
+      h1 { font-size: 2.6rem; }
     }
     @media (max-width: 580px) {
       .grid-3 { grid-template-columns: 1fr; }
@@ -185,7 +194,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 28px;
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -196,50 +205,61 @@
       border-color: var(--accent);
     }
     .card-content h3 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       margin-bottom: 12px;
       color: var(--text);
+      font-weight: 700;
     }
     .card-content p {
       font-size: 0.95rem;
       opacity: 0.85;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      line-height: 1.6;
     }
     .card-meta {
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 8px;
-      font-weight: 600;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
     .card-link {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
     .card-link:hover { text-decoration: underline; }
 
-    /* Contact Section */
-    .contact-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
+    /* Closing CTA Block (SnapFigma high-conversion banner style) */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(253, 110, 110, 0.08), rgba(182, 223, 237, 0.04));
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 56px 48px;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .cta-banner h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .cta-banner p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 32px auto;
     }
 
     /* Footer & Back to Top */
     footer {
-      margin-top: 100px;
+      margin-top: 80px;
       border-top: 1px solid var(--border);
       padding-top: 32px;
       display: flex;
@@ -285,75 +305,85 @@
 
   <div class="container">
     <header class="hero">
-      <span class="badge">Portofolio & Editorial</span>
-      <h1>Membangun antarmuka web yang bermakna dan presisi.</h1>
+      <span class="badge">Sistem Portofolio &middot; Edisi 2026</span>
+      <h1>Bangun produk digital yang <span>bekerja tanpa kompromi</span>.</h1>
       <p class="lead">
-        Fokus pada arsitektur frontend yang bersih, aksesibilitas penuh, dan pengalaman pengguna yang mengutamakan fungsi serta kejelasan visual.
+        Menggabungkan arsitektur frontend yang terstruktur, ketepatan visual tingkat tinggi, dan pengalaman pengguna yang langsung pada sasaran.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="#karya">Jelajahi Karya</a>
-        <a class="btn btn-secondary" href="#kontak">Hubungi Saya</a>
+        <a class="btn" href="#karya">Jelajahi Portofolio</a>
+        <a class="btn btn-secondary" href="#kontak">Diskusikan Proyek</a>
       </div>
-      <div class="scroll-cue">Gulir ke bawah untuk melihat portofolio</div>
     </header>
 
+    <!-- Horizontal Dividing Strip -->
+    <div class="divider-strip">
+      <span>Fokus Utama: <strong>Arsitektur Skalabel</strong></span>
+      <span>Standar Tinggi &middot; Kode Bersih</span>
+      <span>Aksesibilitas Penuh (WCAG)</span>
+    </div>
+
     <section id="keahlian" aria-labelledby="heading-keahlian">
-      <h2 id="heading-keahlian">Keahlian Utama</h2>
+      <h2 id="heading-keahlian">Keahlian & Kemampuan Inti</h2>
       <ul class="skills-list" role="list">
         <li class="skill-item">Frontend Architecture</li>
-        <li class="skill-item">UI/UX Design Systems</li>
+        <li class="skill-item">Design Systems & Tokens</li>
         <li class="skill-item">Semantic HTML & CSS</li>
-        <li class="skill-item">Responsive Layouts</li>
-        <li class="skill-item">Web Accessibility (WCAG)</li>
+        <li class="skill-item">Responsive Layout Systems</li>
+        <li class="skill-item">Web Performance & Accessibility</li>
       </ul>
     </section>
 
+    <!-- Horizontal Dividing Strip -->
+    <div class="divider-strip">
+      <span>Karya Pilihan &middot; Studi Kasus Nyata</span>
+      <span>Kurasi Pengalaman Pengguna</span>
+    </div>
+
     <section id="karya" aria-labelledby="heading-karya">
-      <h2 id="heading-karya">Karya Terpilih</h2>
+      <h2 id="heading-karya">Daftar Karya & Studi Kasus</h2>
       <div class="grid-3">
         <article class="card">
           <div class="card-content">
             <div class="card-meta">Desain Sistem &middot; 2026</div>
             <h3>Sistem Antarmuka Modular</h3>
-            <p>Eksplorasi komponen berbasis token dengan fokus pada skalabilitas tinggi dan konsistensi visual lintas perangkat.</p>
+            <p>Pengembangan pustaka komponen berbasis token untuk memastikan konsistensi visual dan kecepatan pengembangan.</p>
           </div>
-          <a href="#kontak" class="card-link">Detail Studi Kasus &rarr;</a>
+          <a href="#kontak" class="card-link">Baca Studi Kasus &rarr;</a>
         </article>
 
         <article class="card">
           <div class="card-content">
             <div class="card-meta">Arsitektur Web &middot; 2025</div>
             <h3>Optimasi Alur Pengguna</h3>
-            <p>Studi kasus penyederhanaan navigasi dan pengurangan gesekan interaksi pada aplikasi web skala besar.</p>
+            <p>Penyederhanaan navigasi dan pengurangan hambatan interaksi pada aplikasi web skala enterprise.</p>
           </div>
-          <a href="#kontak" class="card-link">Detail Studi Kasus &rarr;</a>
+          <a href="#kontak" class="card-link">Baca Studi Kasus &rarr;</a>
         </article>
 
         <article class="card">
           <div class="card-content">
             <div class="card-meta">Aksesibilitas &middot; 2025</div>
             <h3>Audit Kepatuhan WCAG</h3>
-            <p>Implementasi standar aksesibilitas tingkat lanjut, memastikan navigasi papan ketik penuh dan kontras optimal.</p>
+            <p>Implementasi standar aksesibilitas tingkat lanjut, mencakup navigasi papan ketik penuh dan kontras optimal.</p>
           </div>
-          <a href="#kontak" class="card-link">Detail Studi Kasus &rarr;</a>
+          <a href="#kontak" class="card-link">Baca Studi Kasus &rarr;</a>
         </article>
       </div>
     </section>
 
-    <section id="kontak" aria-labelledby="heading-kontak">
-      <h2 id="heading-kontak">Mari Berkolaborasi</h2>
-      <div class="contact-box">
-        <div>
-          <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Tertarik mendiskusikan proyek?</h3>
-          <p style="opacity: 0.85; font-size: 0.95rem;">Terbuka untuk kesempatan kolaborasi, konsultasi frontend, dan pengembangan web.</p>
-        </div>
-        <a href="mailto:zaidane@example.com" class="btn">Kirim Email</a>
+    <!-- Closing CTA Block (SnapFigma high-conversion style) -->
+    <section id="kontak">
+      <div class="cta-banner">
+        <h2>Siap menghadirkan standar baru untuk produk Anda?</h2>
+        <p>Mari berdiskusi mengenai kebutuhan arsitektur frontend, pengembangan sistem desain, atau kolaborasi proyek digital Anda.</p>
+        <a href="mailto:zaidane@example.com" class="btn">Hubungi via Email Sekarang</a>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Dibangun dengan standar keahlian tinggi
+        &copy; 2026 Zaidane Firdaus &middot; Seluruh hak cipta dilindungi
       </div>
       <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
         Kembali ke Atas &uarr;
