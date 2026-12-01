@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus &mdash; Portofolio Graphic Designer</title>
+  <title>Zaidane Firdaus &mdash; Desainer Grafis &amp; Identitas Visual</title>
   <style>
     :root {
       --bg: #002941;
       --text: #b6dfed;
       --accent: #fd6e6e;
       --card: rgba(182, 223, 237, 0.05);
-      --border: rgba(182, 223, 237, 0.18);
+      --border: rgba(182, 223, 237, 0.2);
+      --text-muted: rgba(182, 223, 237, 0.85);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +24,7 @@
       padding: 0 20px 80px 20px;
     }
     
-    /* Navigation */
+    /* Navigasi */
     .nav-bar {
       max-width: 1200px;
       margin: 0 auto;
@@ -39,7 +40,7 @@
     }
     .nav-logo {
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.02em;
@@ -53,12 +54,10 @@
       color: var(--text);
       text-decoration: none;
       font-size: 14px;
-      opacity: 0.8;
       font-weight: 500;
-      transition: opacity 0.2s, color 0.2s;
+      transition: color 0.2s;
     }
     .nav-links a:hover, .nav-links a:focus {
-      opacity: 1;
       color: var(--accent);
     }
 
@@ -66,8 +65,8 @@
 
     /* Hero Section */
     header.hero {
-      padding: 96px 0 64px 0;
-      max-width: 840px;
+      padding: 88px 0 56px 0;
+      max-width: 860px;
     }
     .badge {
       display: inline-block;
@@ -82,9 +81,9 @@
       letter-spacing: 0.08em;
     }
     h1 {
-      font-size: 3.6rem;
+      font-size: 3.4rem;
       margin-bottom: 20px;
-      line-height: 1.1;
+      line-height: 1.15;
       font-weight: 900;
       letter-spacing: -0.03em;
     }
@@ -93,10 +92,10 @@
     }
     p.lead {
       font-size: 1.25rem;
-      opacity: 0.9;
+      color: var(--text-muted);
       margin-bottom: 36px;
-      max-width: 700px;
-      line-height: 1.5;
+      max-width: 720px;
+      line-height: 1.6;
     }
     .hero-actions {
       display: flex;
@@ -130,36 +129,31 @@
       border-color: var(--text);
     }
 
-    /* Dividing Strip */
-    .divider-strip {
-      margin: 64px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+    /* Penanda Bagian Editorial */
+    .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      opacity: 0.7;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin: 80px 0 32px 0;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
     }
-    .divider-strip span strong {
-      color: var(--accent);
-    }
-
-    /* Sections */
-    section { margin: 80px 0; }
-    h2 {
-      font-size: 2.2rem;
-      margin-bottom: 32px;
+    .section-header h2 {
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
+    .section-header .section-tag {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    /* Expertise List */
+    /* Disiplin & Kemampuan */
     .skills-list {
       display: flex;
       flex-wrap: wrap;
@@ -176,18 +170,11 @@
       cursor: default;
     }
 
-    /* Project Gallery Grid (3 Columns for Graphic Design) */
-    .project-grid {
+    /* Grid Karya dengan Ritme Editorial */
+    .editorial-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(12, 1fr);
       gap: 32px;
-    }
-    @media (max-width: 960px) {
-      .project-grid { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 2.8rem; }
-    }
-    @media (max-width: 600px) {
-      .project-grid { grid-template-columns: 1fr; }
     }
 
     .project-card {
@@ -204,10 +191,19 @@
       border-color: var(--accent);
     }
 
-    /* Image Slot for Graphic Design Projects */
-    .project-img-slot {
+    /* Pembagian Kolom Editorial */
+    .col-span-8 { grid-column: span 8; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-6 { grid-column: span 6; }
+
+    @media (max-width: 900px) {
+      .col-span-8, .col-span-4, .col-span-6 { grid-column: span 12; }
+      h1 { font-size: 2.6rem; }
+    }
+
+    /* Tempat Gambar dengan Rasio Spesifik */
+    .img-slot {
       width: 100%;
-      aspect-ratio: 4 / 3;
       background: rgba(182, 223, 237, 0.08);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -215,86 +211,89 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
       position: relative;
-      overflow: hidden;
     }
-    .project-img-slot img {
+    .ratio-wide { aspect-ratio: 16 / 9; }
+    .ratio-poster { aspect-ratio: 3 / 4; }
+    .ratio-editorial { aspect-ratio: 4 / 3; }
+    .ratio-square { aspect-ratio: 1 / 1; }
+
+    .img-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .placeholder-text {
+    .slot-guide {
       font-size: 13px;
-      opacity: 0.6;
+      color: var(--text-muted);
       border: 1px dashed var(--border);
-      padding: 12px 20px;
+      padding: 14px 20px;
       border-radius: 6px;
       background: var(--bg);
+      line-height: 1.4;
     }
 
-    .project-info {
+    .card-body {
       padding: 24px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
       justify-content: space-between;
     }
-    .project-category {
-      font-size: 11px;
+    .card-meta {
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       margin-bottom: 8px;
       font-weight: 700;
     }
-    .project-title {
-      font-size: 1.3rem;
+    .card-title {
+      font-size: 1.35rem;
       margin-bottom: 10px;
       font-weight: 700;
       color: var(--text);
     }
-    .project-desc {
+    .card-desc {
       font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
       line-height: 1.5;
     }
-    .project-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .card-spec {
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
     }
-    .project-link:hover { text-decoration: underline; }
 
-    /* Closing CTA Block */
+    /* Blok Ajakan Diskusi / CTA */
     .cta-banner {
-      background: linear-gradient(135deg, rgba(253, 110, 110, 0.08), rgba(182, 223, 237, 0.04));
+      background: linear-gradient(135deg, rgba(253, 110, 110, 0.09), rgba(182, 223, 237, 0.03));
       border: 1px solid var(--accent);
       border-radius: 16px;
-      padding: 60px 48px;
+      padding: 64px 48px;
       text-align: center;
       margin-top: 100px;
     }
     .cta-banner h2 {
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       margin-bottom: 16px;
       font-weight: 900;
       letter-spacing: -0.02em;
     }
     .cta-banner p {
       font-size: 1.15rem;
-      opacity: 0.9;
+      color: var(--text-muted);
       max-width: 600px;
       margin: 0 auto 32px auto;
     }
 
-    /* Footer & Back to Top */
+    /* Footer */
     footer {
       margin-top: 80px;
       border-top: 1px solid var(--border);
@@ -305,7 +304,7 @@
       flex-wrap: wrap;
       gap: 16px;
       font-size: 14px;
-      opacity: 0.8;
+      color: var(--text-muted);
     }
     .back-to-top {
       background: transparent;
@@ -316,7 +315,7 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
     .back-to-top:hover {
       background: var(--card);
@@ -334,168 +333,168 @@
   <nav class="nav-bar" aria-label="Navigasi Utama">
     <a href="#" class="nav-logo">Zaidane Firdaus</a>
     <ul class="nav-links">
-      <li><a href="#keahlian">Keahlian</a></li>
-      <li><a href="#karya">Galeri Karya</a></li>
+      <li><a href="#fokus">Disiplin</a></li>
+      <li><a href="#karya">Koleksi Karya</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
   </nav>
 
   <div class="container">
     <header class="hero">
-      <span class="badge">Graphic Designer &middot; Portofolio Visual</span>
-      <h1>Merancang identitas, poster, dan karya visual dengan <span>karakter kuat</span>.</h1>
+      <span class="badge">Perancang Grafis &middot; Identitas Visual</span>
+      <h1>Membangun identitas visual, tata letak publikasi, dan poster dengan <span>karakter tegas</span>.</h1>
       <p class="lead">
-        Selamat datang di ruang pamer proyek desain grafis saya. Kumpulan karya visual mulai dari identitas merek, desain editorial, hingga eksplorasi poster.
+        Ruang pamer karya grafis terkurasi. Berfokus pada presisi tipografi, eksplorasi komposisi cetak, dan sistem tanda visual yang bermakna.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="#karya">Lihat Galeri Karya</a>
-        <a class="btn btn-secondary" href="#kontak">Hubungi Saya</a>
+        <a class="btn" href="#karya">Lihat Koleksi Karya</a>
+        <a class="btn btn-secondary" href="#kontak">Mulai Diskusi</a>
       </div>
     </header>
 
-    <!-- Dividing Strip -->
-    <div class="divider-strip">
-      <span>Fokus Desain: <strong>Identitas &amp; Tata Letak</strong></span>
-      <span>Karya Visual &middot; Kurasi Proyek</span>
-      <span>Estetika Fungsional</span>
+    <div class="section-header" id="fokus">
+      <h2>Fokus &amp; Disiplin Grafis</h2>
+      <span class="section-tag">Spesialisasi Desain</span>
     </div>
 
-    <section id="keahlian" aria-labelledby="heading-keahlian">
-      <h2 id="heading-keahlian">Keahlian &amp; Fokus Visual</h2>
+    <section aria-labelledby="fokus">
       <ul class="skills-list" role="list">
-        <li class="skill-item">Brand Identity &amp; Logo Design</li>
-        <li class="skill-item">Editorial &amp; Publication Layout</li>
-        <li class="skill-item">Poster &amp; Print Design</li>
-        <li class="skill-item">Typography &amp; Custom Lettering</li>
-        <li class="skill-item">Digital Imaging &amp; Illustration</li>
+        <li class="skill-item">Sistem Identitas &amp; Logo</li>
+        <li class="skill-item">Tata Letak Publikasi &amp; Buku</li>
+        <li class="skill-item">Eksplorasi Poster &amp; Sablon</li>
+        <li class="skill-item">Tipografi &amp; Pembuatan Huruf</li>
+        <li class="skill-item">Desain Kemasan &amp; Cetak Khusus</li>
       </ul>
     </section>
 
-    <!-- Dividing Strip -->
-    <div class="divider-strip">
-      <span>Arsip Proyek &middot; Galeri Utama</span>
-      <span>Unggah Gambar Proyek Anda di Sini</span>
+    <div class="section-header" id="karya">
+      <h2>Koleksi Karya Pilihan</h2>
+      <span class="section-tag">Arsip Proyek</span>
     </div>
 
-    <section id="karya" aria-labelledby="heading-karya">
-      <h2 id="heading-karya">Galeri Proyek</h2>
-      <div class="project-grid">
+    <section aria-labelledby="karya">
+      <div class="editorial-grid">
         
-        <!-- Proyek 1 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- 
-              PETUNJUK UPLOAD GAMBAR:
-              Ganti komentar di bawah dengan tag <img> Anda, contoh:
-              <img src="assets/project-1.jpg" alt="Deskripsi Proyek 1" width="800" height="600" />
-            -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 1 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-category">Brand Identity &middot; 2026</div>
-              <h3 class="project-title">Judul Proyek Pertama</h3>
-              <p class="project-desc">Deskripsi singkat mengenai konsep desain, filosofi bentuk, atau palet warna yang digunakan pada proyek ini.</p>
+        <!-- Proyek Utama (Bentang Lebar 16:9) -->
+        <article class="project-card col-span-8">
+          <div class="img-slot ratio-wide">
+            <div class="slot-guide">
+              <strong>[ Slot Gambar: Proyek Utama ]</strong><br>
+              Format Widescreen (16:9) &middot; Cocok untuk mock-up identitas menyeluruh
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">Sistem Identitas &middot; 2026</div>
+              <h3 class="card-title">Sistem Visual Terpadu</h3>
+              <p class="card-desc">Pengembangan logo, panduan grafis, serta penerapan konsisten pada seluruh materi cetak dan digital.</p>
+            </div>
+            <div class="card-spec">
+              <span>Cakupan: Logo, Grid, Tipografi</span>
+              <span>Medium: Cetak &amp; Layar</span>
+            </div>
           </div>
         </article>
 
-        <!-- Proyek 2 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- <img src="assets/project-2.jpg" alt="Deskripsi Proyek 2" width="800" height="600" /> -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 2 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-category">Editorial Design &middot; 2025</div>
-              <h3 class="project-title">Judul Proyek Kedua</h3>
-              <p class="project-desc">Catatan tentang tata letak halaman, pemilihan tipografi, dan ritme visual dalam publikasi cetak.</p>
+        <!-- Proyek Poster Vertikal (3:4) -->
+        <article class="project-card col-span-4">
+          <div class="img-slot ratio-poster">
+            <div class="slot-guide">
+              <strong>[ Slot Gambar: Poster ]</strong><br>
+              Format Vertikal (3:4)
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">Poster Cetak &middot; 2025</div>
+              <h3 class="card-title">Seri Eksplorasi Tipografi</h3>
+              <p class="card-desc">Eksplorasi kontras ukuran huruf dan ritme baris teks pada format poster publik.</p>
+            </div>
+            <div class="card-spec">
+              <span>Cakupan: Tata Huruf, Layout</span>
+              <span>Medium: Sablon / Cetak</span>
+            </div>
           </div>
         </article>
 
-        <!-- Proyek 3 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- <img src="assets/project-3.jpg" alt="Deskripsi Proyek 3" width="800" height="600" /> -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 3 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-category">Poster &amp; Print &middot; 2025</div>
-              <h3 class="project-title">Judul Proyek Ketiga</h3>
-              <p class="project-desc">Eksplorasi visual eksperimental dengan penekanan pada kontras warna, komposisi, dan pesan utama.</p>
+        <!-- Proyek Editorial (4:3) -->
+        <article class="project-card col-span-4">
+          <div class="img-slot ratio-editorial">
+            <div class="slot-guide">
+              <strong>[ Slot Gambar: Editorial ]</strong><br>
+              Format Standar (4:3)
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">Publikasi &middot; 2025</div>
+              <h3 class="card-title">Katalog &amp; Zine Mandiri</h3>
+              <p class="card-desc">Penyusunan tata letak buku multi-halaman dengan perhatian khusus pada kenyamanan baca dan pembagian kolom.</p>
+            </div>
+            <div class="card-spec">
+              <span>Cakupan: Grid Kolom, Jilid</span>
+              <span>Medium: Kertas Daur Ulang</span>
+            </div>
           </div>
         </article>
 
-        <!-- Proyek 4 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- <img src="assets/project-4.jpg" alt="Deskripsi Proyek 4" width="800" height="600" /> -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 4 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-category">Typography &middot; 2024</div>
-              <h3 class="project-title">Judul Proyek Keempat</h3>
-              <p class="project-desc">Eksplorasi pembuatan huruf kustom atau penerapan hierarki tipografi yang kuat pada media promosi.</p>
+        <!-- Proyek Bujur Sangkar (1:1) -->
+        <article class="project-card col-span-4">
+          <div class="img-slot ratio-square">
+            <div class="slot-guide">
+              <strong>[ Slot Gambar: Kemasan ]</strong><br>
+              Format Bujur Sangkar (1:1)
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">Kemasan &middot; 2024</div>
+              <h3 class="card-title">Label &amp; Kemasan Fisik</h3>
+              <p class="card-desc">Perancangan label botol dan kotak kemasan produk dengan pertimbangan material dan proses cetak khusus.</p>
+            </div>
+            <div class="card-spec">
+              <span>Cakupan: Pola Lipat, Material</span>
+              <span>Medium: Dieline &amp; Foil</span>
+            </div>
           </div>
         </article>
 
-        <!-- Proyek 5 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- <img src="assets/project-5.jpg" alt="Deskripsi Proyek 5" width="800" height="600" /> -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 5 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-category">Packaging &middot; 2024</div>
-              <h3 class="project-title">Judul Proyek Kelima</h3>
-              <p class="project-desc">Perancangan kemasan produk yang menggabungkan fungsi proteksi dengan estetika visual di rak pajang.</p>
+        <!-- Proyek Simbol (4:3) -->
+        <article class="project-card col-span-4">
+          <div class="img-slot ratio-editorial">
+            <div class="slot-guide">
+              <strong>[ Slot Gambar: Simbol ]</strong><br>
+              Format Standar (4:3)
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
           </div>
-        </article>
-
-        <!-- Proyek 6 -->
-        <article class="project-card">
-          <div class="project-img-slot">
-            <!-- <img src="assets/project-6.jpg" alt="Deskripsi Proyek 6" width="800" height="600" /> -->
-            <div class="placeholder-text">[ Unggah Gambar Proyek 6 di sini ]<br><small style="opacity: 0.7; font-size: 11px;">Rekomendasi rasio 4:3 atau 1:1</small></div>
-          </div>
-          <div class="project-info">
+          <div class="card-body">
             <div>
-              <div class="project-category">Illustration &middot; 2024</div>
-              <h3 class="project-title">Judul Proyek Keenam</h3>
-              <p class="project-desc">Karya ilustrasi digital personal atau komersial dengan fokus pada gaya garis dan pemilihan palet warna.</p>
+              <div class="card-meta">Simbol Visual &middot; 2024</div>
+              <h3 class="card-title">Arsip Tanda &amp; Piktogram</h3>
+              <p class="card-desc">Koleksi studi bentuk geometris murni untuk sistem penunjuk arah dan ikonografi merek.</p>
             </div>
-            <a href="#kontak" class="project-link">Detail Proyek &rarr;</a>
+            <div class="card-spec">
+              <span>Cakupan: Geometri, Ikon</span>
+              <span>Medium: Vektor &amp; Signage</span>
+            </div>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- Closing CTA Block -->
+    <!-- Bagian Ajakan Kolaborasi -->
     <section id="kontak">
       <div class="cta-banner">
-        <h2>Punya proyek desain atau kolaborasi kreatif?</h2>
-        <p>Mari diskusikan kebutuhan branding, materi cetak, atau identitas visual untuk proyek Anda berikutnya.</p>
-        <a href="mailto:zaidane@example.com" class="btn">Kirim Email Sekarang</a>
+        <h2>Punya ide proyek atau kebutuhan identitas visual?</h2>
+        <p>Mari diskusikan perancangan merek, publikasi cetak, atau arahan visual untuk karya Anda berikutnya.</p>
+        <a href="mailto:zaidane@example.com" class="btn">Kirim Email ke Zaidane</a>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Graphic Designer &amp; Visual Creator
+        &copy; 2026 Zaidane Firdaus &middot; Desainer Grafis &amp; Perancang Visual
       </div>
       <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
         Kembali ke Atas &uarr;
