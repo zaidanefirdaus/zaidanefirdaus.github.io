@@ -270,7 +270,7 @@
     .ratio-wide { aspect-ratio: 16 / 9; }
     .ratio-editorial { aspect-ratio: 4 / 3; }
     .ratio-poster { aspect-ratio: 3 / 4; }
-    .ratio-4-5 { aspect-ratio: 4 / 5; }
+    .ratio-1-1 { aspect-ratio: 1 / 1; }
 
     .img-slot img {
       width: 100%;
@@ -306,6 +306,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: var(--bg);
     }
     .slider-track {
       display: flex;
@@ -317,6 +318,14 @@
       width: 25%;
       height: 100%;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .slider-nav {
       position: absolute;
@@ -362,6 +371,126 @@
       transition: background 0.2s;
     }
     .dot.active { background: var(--accent); }
+
+    /* Custom Split Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 41, 65, 0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-container {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1100px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 850px) {
+      .modal-container { grid-template-columns: 1fr; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(182, 223, 237, 0.1);
+      color: var(--text);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .modal-left {
+      padding: 32px;
+      border-right: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 850px) {
+      .modal-left { border-right: none; border-bottom: 1px solid var(--border); padding: 24px; }
+    }
+    .modal-img-box {
+      aspect-ratio: 1 / 1;
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .modal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .modal-right {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 850px) {
+      .modal-right { padding: 32px; }
+    }
+    .reels-cover {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      background: var(--card);
+    }
+    .reels-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .reels-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(253, 110, 110, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-size: 24px;
+    }
+    .modal-right h3 { font-size: 1.8rem; margin-bottom: 12px; font-weight: 800; }
+    .modal-right p { color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
 
     .card-body {
       padding: 28px;
@@ -578,9 +707,9 @@
           </div>
         </article>
 
-        <!-- Proyek 02: Moren Indonesia (Slider 4:5) -->
+        <!-- Proyek 02: Moren Indonesia (Slider 1:1) -->
         <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="img-slot ratio-4-5 moren-slider-container">
+          <div class="img-slot ratio-1-1 moren-slider-container" id="open-moren-modal">
             <div class="slider-wrapper" id="moren-slider">
               <div class="slider-track">
                 <div class="slide"><img src="assets/moren-01.png" alt="Moren Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
@@ -601,16 +730,7 @@
             </div>
             <div class="slot-guide" id="moren-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Moren Indonesia (4:5) &mdash; Gunakan file `assets/moren-01.png` sampai `04.png`
-            </div>
-            
-            <!-- Hidden Gallery Links for GLightbox -->
-            <div style="display:none;">
-              <a href="assets/moren-01.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
-              <a href="assets/moren-02.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
-              <a href="assets/moren-03.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
-              <a href="assets/moren-04.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
-              <a href="assets/coverreelmoren-01.png" class="moren-gallery" data-glightbox="title: Tonton Reels Moren; description: <a href='https://www.instagram.com/reel/DFZoJSBpmOp/' target='_blank' rel='noopener noreferrer' class='btn' style='margin-top:12px; width:100%;'>Tonton di Instagram ↗</a>"></a>
+              Moren Indonesia (1:1) &mdash; Gunakan file `assets/moren-01.png` sampai `04.png`
             </div>
           </div>
           <div class="card-body">
@@ -618,7 +738,7 @@
               <div class="card-meta">02 &middot; Brand, Campaign & Product &middot; 2025–Sekarang</div>
               <h3 class="card-title">Moren Indonesia</h3>
               <p class="card-desc">
-                Program bisnis rental mobil listrik dengan sistem kemitraan. Mitra dapat menjalankan usaha rental tanpa mengurus perizinan, pembelian unit, servis, pajak, maupun pengelolaan SDM. Ruang lingkup meliputi riset ide, pembuatan logo, fotografi, videografi, desain grafis, penyuntingan video, dan penulisan naskah pemasaran.
+                Bisnis rental mobil listrik dengan sistem kemitraan. Memungkinkan mitra mengelola unit tanpa hambatan perizinan dan operasional berat. Meliputi riset ide, identitas visual, fotografi, hingga narasi digital.
               </p>
             </div>
             <div class="card-spec">
@@ -630,11 +750,11 @@
 
         <!-- Proyek 03: Hobee Indonesia -->
         <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="img-slot ratio-4-5 glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
+          <div class="img-slot ratio-1-1 glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
             <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Hobee Indonesia (4:5) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
+              Hobee Indonesia (1:1) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
             </div>
           </div>
           <div class="card-body">
@@ -642,7 +762,7 @@
               <div class="card-meta">03 &middot; Brand & Visual Showcase &middot; 2025</div>
               <h3 class="card-title">Hobee Indonesia</h3>
               <p class="card-desc">
-                Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur. Proyek ini berfokus pada ritme grid, kejelasan informasi, serta pemilihan tipografi yang memperkuat karakter jenama.
+                Eksplorasi identitas hobi melalui tata letak terstruktur. Fokus pada ritme grid dan kejelasan informasi untuk memperkuat karakter jenama secara visual.
               </p>
             </div>
             <div class="card-spec">
@@ -659,7 +779,7 @@
     <section id="kontak" data-aos="zoom-in">
       <div class="cta-banner">
         <h2>Punya ide proyek atau kebutuhan identitas visual?</h2>
-        <p>Mari diskusikan perancangan jenama, publikasi, fotografi, atau arahan kreatif untuk karya Anda berikutnya.</p>
+        <p>Mari diskusikan perancangan jenama, publikasi, fotografi, atau arahan kreatif untuk karya berikutnya.</p>
         <a href="mailto:ganti-dengan-email-anda@example.com" class="btn">Kirim Email ke Zaidane</a>
       </div>
     </section>
@@ -672,6 +792,31 @@
         Kembali ke Atas &uarr;
       </button>
     </footer>
+  </div>
+
+  <!-- Custom Split Modal for Moren -->
+  <div class="modal-overlay" id="moren-modal">
+    <div class="modal-container">
+      <button class="modal-close" id="close-moren-modal" aria-label="Tutup modal">&times;</button>
+      
+      <div class="modal-left">
+        <div class="modal-img-box glightbox-modal" href="assets/moren-01.png"><img src="assets/moren-01.png" alt="Moren 01" onerror="this.parentElement.style.display='none';"></div>
+        <div class="modal-img-box glightbox-modal" href="assets/moren-02.png"><img src="assets/moren-02.png" alt="Moren 02" onerror="this.parentElement.style.display='none';"></div>
+        <div class="modal-img-box glightbox-modal" href="assets/moren-03.png"><img src="assets/moren-03.png" alt="Moren 03" onerror="this.parentElement.style.display='none';"></div>
+        <div class="modal-img-box glightbox-modal" href="assets/moren-04.png"><img src="assets/moren-04.png" alt="Moren 04" onerror="this.parentElement.style.display='none';"></div>
+      </div>
+      
+      <div class="modal-right">
+        <div class="reels-cover">
+          <img src="assets/coverreelmoren-01.png" alt="Moren Reels Cover" onerror="this.src='https://via.placeholder.com/300x533/002941/b6dfed?text=Reels+Cover';">
+          <span class="reels-badge">IG Reels</span>
+          <div class="play-icon">▶</div>
+        </div>
+        <h3>Moren Indonesia</h3>
+        <p>Lihat bagaimana kami mengemas narasi mobilitas listrik melalui konten visual yang dinamis di Instagram.</p>
+        <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="btn" id="reels-btn" style="background:var(--accent); color:var(--bg); width:100%;">Buka Reels ↗</a>
+      </div>
+    </div>
   </div>
 
   <!-- CDN: GLightbox JS -->
@@ -695,18 +840,38 @@
       autoplayVideos: true
     });
 
-    // Inisialisasi GLightbox untuk Moren Gallery
-    const morenLightbox = GLightbox({
-      selector: '.moren-gallery',
+    // Inisialisasi GLightbox untuk foto di dalam modal
+    const modalLightbox = GLightbox({
+      selector: '.glightbox-modal',
       touchNavigation: true,
       loop: true
     });
 
-    // Buka gallery saat slider diklik
-    document.querySelector('.moren-slider-container').addEventListener('click', (e) => {
-      if (!e.target.closest('.slider-btn') && !e.target.closest('.dot')) {
-        morenLightbox.open();
+    // Modal Logic for Moren
+    const morenModal = document.getElementById('moren-modal');
+    const openModalBtn = document.getElementById('open-moren-modal');
+    const closeModalBtn = document.getElementById('close-moren-modal');
+    const reelsBtn = document.getElementById('reels-btn');
+
+    openModalBtn.addEventListener('click', () => {
+      morenModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      morenModal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+
+    morenModal.addEventListener('click', (e) => {
+      if (e.target === morenModal) {
+        morenModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
       }
+    });
+
+    reelsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
     });
 
     // Slider Logic for Moren
