@@ -123,6 +123,7 @@
       cursor: pointer;
       border: none;
       font-size: 1rem;
+      text-align: center;
     }
     .btn:hover { opacity: 0.9; transform: translateY(-1px); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -250,7 +251,7 @@
       h1 { font-size: 2.6rem; }
     }
 
-    /* Tempat Gambar dengan Rasio Spesifik (padding dihapus untuk bungkus img penuh) */
+    /* Tempat Gambar dengan Rasio Spesifik */
     .img-slot {
       width: 100%;
       background: rgba(182, 223, 237, 0.08);
@@ -269,6 +270,7 @@
     .ratio-wide { aspect-ratio: 16 / 9; }
     .ratio-editorial { aspect-ratio: 4 / 3; }
     .ratio-poster { aspect-ratio: 3 / 4; }
+    .ratio-4-5 { aspect-ratio: 4 / 5; }
 
     .img-slot img {
       width: 100%;
@@ -297,6 +299,69 @@
       flex-direction: column;
       text-align: center;
     }
+
+    /* Slider Styles */
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slide {
+      width: 25%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .slider-btn {
+      background: rgba(0, 41, 65, 0.6);
+      color: var(--text);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: background 0.2s;
+    }
+    .slider-btn:hover { background: var(--accent); color: var(--bg); }
+    .slider-dots {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(182, 223, 237, 0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: var(--accent); }
 
     .card-body {
       padding: 28px;
@@ -399,6 +464,11 @@
     .goverlay { background: rgba(0, 41, 65, 0.95) !important; }
     .gslide-title { color: var(--accent) !important; }
     .gslide-desc { color: var(--text) !important; }
+    .gslide-description.description-bottom {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -486,13 +556,13 @@
         
         <!-- Studi Kasus Utama (01): Mobizz Indonesia -->
         <article class="project-card col-span-12" data-aos="fade-up">
-          <a href="assets/mobizz-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: 01. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital. Mengatasi tantangan kejelasan informasi layanan transportasi urban melalui struktur visual yang terarah.">
+          <div class="img-slot ratio-wide glightbox" data-glightbox="title: 01. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital. Mengatasi tantangan kejelasan informasi layanan transportasi urban melalui struktur visual yang terarah.">
             <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
               Mobizz Indonesia (16:9) &mdash; Letakkan file gambar asli di `assets/mobizz-01.jpg`
             </div>
-          </a>
+          </div>
           <div class="card-body">
             <div>
               <div class="card-meta">01 &middot; Sistem Visual Mobilitas &middot; 2025</div>
@@ -508,15 +578,41 @@
           </div>
         </article>
 
-        <!-- Proyek 02: Moren Indonesia -->
+        <!-- Proyek 02: Moren Indonesia (Slider 4:5) -->
         <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="100">
-          <a href="assets/moren-01.jpg" class="img-slot ratio-editorial glightbox" data-glightbox="title: 02. Moren Indonesia; description: Program bisnis rental mobil listrik dengan sistem kemitraan. Ruang lingkup meliputi riset ide, pembuatan logo, fotografi, videografi, desain grafis, editing video, dan copywriting.">
-            <img src="assets/moren-01.jpg" alt="Mockup dan materi kampanye Moren Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="slot-guide">
-              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Moren Indonesia (4:3) &mdash; Letakkan file gambar asli di `assets/moren-01.jpg`
+          <div class="img-slot ratio-4-5 moren-slider-container">
+            <div class="slider-wrapper" id="moren-slider">
+              <div class="slider-track">
+                <div class="slide"><img src="assets/moren-01.png" alt="Moren Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
+                <div class="slide"><img src="assets/moren-02.png" alt="Moren Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
+                <div class="slide"><img src="assets/moren-03.png" alt="Moren Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
+                <div class="slide"><img src="assets/moren-04.png" alt="Moren Slide 4" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
+              </div>
+              <div class="slider-nav">
+                <button class="slider-btn prev" aria-label="Slide sebelumnya">&lt;</button>
+                <button class="slider-btn next" aria-label="Slide berikutnya">&gt;</button>
+              </div>
+              <div class="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+              </div>
             </div>
-          </a>
+            <div class="slot-guide" id="moren-fallback">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
+              Moren Indonesia (4:5) &mdash; Gunakan file `assets/moren-01.png` sampai `04.png`
+            </div>
+            
+            <!-- Hidden Gallery Links for GLightbox -->
+            <div style="display:none;">
+              <a href="assets/moren-01.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
+              <a href="assets/moren-02.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
+              <a href="assets/moren-03.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
+              <a href="assets/moren-04.png" class="moren-gallery" data-glightbox="title: Moren Indonesia; description: Visual kampanye rental mobil listrik."></a>
+              <a href="assets/coverreelmoren-01.png" class="moren-gallery" data-glightbox="title: Tonton Reels Moren; description: <a href='https://www.instagram.com/reel/DFZoJSBpmOp/' target='_blank' rel='noopener noreferrer' class='btn' style='margin-top:12px; width:100%;'>Tonton di Instagram ↗</a>"></a>
+            </div>
+          </div>
           <div class="card-body">
             <div>
               <div class="card-meta">02 &middot; Brand, Campaign & Product &middot; 2025–Sekarang</div>
@@ -534,13 +630,13 @@
 
         <!-- Proyek 03: Hobee Indonesia -->
         <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="200">
-          <a href="assets/hobee-01.jpg" class="img-slot ratio-editorial glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
+          <div class="img-slot ratio-4-5 glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
             <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Hobee Indonesia (4:3) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
+              Hobee Indonesia (4:5) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
             </div>
-          </a>
+          </div>
           <div class="card-body">
             <div>
               <div class="card-meta">03 &middot; Brand & Visual Showcase &middot; 2025</div>
@@ -591,13 +687,99 @@
       easing: 'ease-out-quad'
     });
 
-    // Inisialisasi GLightbox
+    // Inisialisasi GLightbox Umum
     const lightbox = GLightbox({
       selector: '.glightbox',
       touchNavigation: true,
       loop: true,
       autoplayVideos: true
     });
+
+    // Inisialisasi GLightbox untuk Moren Gallery
+    const morenLightbox = GLightbox({
+      selector: '.moren-gallery',
+      touchNavigation: true,
+      loop: true
+    });
+
+    // Buka gallery saat slider diklik
+    document.querySelector('.moren-slider-container').addEventListener('click', (e) => {
+      if (!e.target.closest('.slider-btn') && !e.target.closest('.dot')) {
+        morenLightbox.open();
+      }
+    });
+
+    // Slider Logic for Moren
+    const sliderTrack = document.querySelector('.slider-track');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.slider-btn.prev');
+    const nextBtn = document.querySelector('.slider-btn.next');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function updateSlider() {
+      sliderTrack.style.transform = `translateX(-${currentSlide * 25}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[currentSlide].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % 4;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + 4) % 4;
+      updateSlider();
+    }
+
+    function startAutoSlide() {
+      slideInterval = setInterval(nextSlide, 4000);
+    }
+
+    function stopAutoSlide() {
+      clearInterval(slideInterval);
+    }
+
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextSlide();
+      stopAutoSlide();
+      startAutoSlide();
+    });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevSlide();
+      stopAutoSlide();
+      startAutoSlide();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentSlide = index;
+        updateSlider();
+        stopAutoSlide();
+        startAutoSlide();
+      });
+    });
+
+    const sliderWrapper = document.getElementById('moren-slider');
+    sliderWrapper.addEventListener('mouseenter', stopAutoSlide);
+    sliderWrapper.addEventListener('mouseleave', startAutoSlide);
+
+    startAutoSlide();
+
+    // Fallback Logic for Slider
+    function checkAllSlidesHidden() {
+      const slides = document.querySelectorAll('.slide img');
+      const allHidden = Array.from(slides).every(img => img.style.display === 'none');
+      if (allHidden) {
+        document.getElementById('moren-slider').style.display = 'none';
+        document.getElementById('moren-fallback').style.display = 'flex';
+      }
+    }
 
     // Tombol Kembali ke Atas
     const backToTopBtn = document.getElementById('backToTopBtn');
