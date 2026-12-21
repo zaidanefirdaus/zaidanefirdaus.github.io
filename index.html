@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus &mdash; Desainer Grafis &amp; Identitas Visual</title>
+  <title>Zaidane Firdaus, Desainer Grafis dan Identitas Visual</title>
   
   <!-- CDN: GLightbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
@@ -62,6 +62,7 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
+      cursor: pointer;
       transition: color 0.2s;
     }
     .nav-links a:hover, .nav-links a:focus {
@@ -177,6 +178,45 @@
       cursor: default;
     }
 
+    /* Pengalaman Kerja / Perjalanan Profesional */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .experience-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .experience-role {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .experience-company {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .experience-period {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(253, 110, 110, 0.1);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
     /* Grid Karya dengan Ritme Editorial */
     .editorial-grid {
       display: grid;
@@ -289,7 +329,7 @@
 
     /* Blok Ajakan Diskusi / CTA */
     .cta-banner {
-      background: linear-gradient(135deg, rgba(253, 110, 110, 0.09), rgba(182, 223, 237, 0.03));
+      background: rgba(182, 223, 237, 0.03);
       border: 1px solid var(--accent);
       border-radius: 16px;
       padding: 64px 48px;
@@ -355,6 +395,7 @@
     <a href="#" class="nav-logo">Zaidane Firdaus</a>
     <ul class="nav-links">
       <li><a href="#fokus">Disiplin</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
       <li><a href="#karya">Koleksi Karya</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
@@ -362,10 +403,10 @@
 
   <div class="container">
     <header class="hero" data-aos="fade-up">
-      <span class="badge">Perancang Grafis &middot; Identitas Visual</span>
-      <h1>Membangun identitas visual, tata letak publikasi, dan poster dengan <span>karakter tegas</span>.</h1>
+      <span class="badge">Perancang Grafis &middot; Identitas Visual &middot; Kreatif</span>
+      <h1>Membangun ide produk, identitas visual, dan narasi merek dengan <span>karakter tegas</span>.</h1>
       <p class="lead">
-        Ruang pamer karya grafis terkurasi. Berfokus pada presisi tipografi, eksplorasi komposisi cetak, dan sistem tanda visual yang bermakna.
+        Ruang pamer karya terkurasi oleh Zaidane Firdaus. Berfokus pada proses kreatif mulai dari pencarian ide, perancangan identitas merek, fotografi, hingga penyuntingan video.
       </p>
       <div class="hero-actions">
         <a class="btn" href="#karya">Lihat Koleksi Karya</a>
@@ -373,21 +414,56 @@
       </div>
     </header>
 
+    <!-- Fokus & Disiplin -->
     <div class="section-header" id="fokus" data-aos="fade-right">
-      <h2>Fokus &amp; Disiplin Grafis</h2>
-      <span class="section-tag">Spesialisasi Desain</span>
+      <h2>Fokus dan Disiplin Kreatif</h2>
+      <span class="section-tag">Spesialisasi</span>
     </div>
 
     <section aria-labelledby="fokus" data-aos="fade-up">
       <ul class="skills-list" role="list">
-        <li class="skill-item">Sistem Identitas &amp; Logo</li>
-        <li class="skill-item">Tata Letak Publikasi &amp; Buku</li>
-        <li class="skill-item">Eksplorasi Poster &amp; Sablon</li>
-        <li class="skill-item">Tipografi &amp; Pembuatan Huruf</li>
-        <li class="skill-item">Desain Kemasan &amp; Cetak Khusus</li>
+        <li class="skill-item">Ideasi Produk & Jasa</li>
+        <li class="skill-item">Branding & Identitas Visual</li>
+        <li class="skill-item">Desain Grafis & Tata Letak</li>
+        <li class="skill-item">Fotografi & Videografi</li>
+        <li class="skill-item">Penyuntingan Video</li>
+        <li class="skill-item">Copywriting</li>
       </ul>
     </section>
 
+    <!-- Pengalaman Kerja -->
+    <div class="section-header" id="pengalaman" data-aos="fade-right">
+      <h2>Perjalanan Profesional</h2>
+      <span class="section-tag">Riwayat Kerja</span>
+    </div>
+
+    <section aria-labelledby="pengalaman" data-aos="fade-up">
+      <div class="experience-list">
+        <div class="experience-card">
+          <div>
+            <div class="experience-role">Head of Creative</div>
+            <div class="experience-company">PT Tanah Sumber Rezeki</div>
+          </div>
+          <span class="experience-period">2025 – Sekarang</span>
+        </div>
+        <div class="experience-card">
+          <div>
+            <div class="experience-role">Creative Staff</div>
+            <div class="experience-company">PT Super Blok Terbang</div>
+          </div>
+          <span class="experience-period">2022 – 2025</span>
+        </div>
+        <div class="experience-card">
+          <div>
+            <div class="experience-role">Digital Marketing (Part-time)</div>
+            <div class="experience-company">AJ Koffie and Roastery</div>
+          </div>
+          <span class="experience-period">2022</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi Karya -->
     <div class="section-header" id="karya" data-aos="fade-right">
       <h2>Koleksi Karya Pilihan</h2>
       <span class="section-tag">Arsip Proyek</span>
@@ -396,107 +472,68 @@
     <section aria-labelledby="karya">
       <div class="editorial-grid">
         
-        <!-- Proyek Utama -->
+        <!-- Proyek 1: Moren Indonesia -->
         <article class="project-card col-span-8" data-aos="fade-up">
-          <a href="https://via.placeholder.com/1600x900/002941/b6dfed?text=Sistem+Visual+Terpadu" class="img-slot ratio-wide glightbox" data-glightbox="title: Sistem Visual Terpadu; description: Pengembangan logo, panduan grafis, serta penerapan konsisten pada seluruh materi cetak dan digital.">
-            <div class="slot-guide">
+          <a href="assets/moren-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: Moren Indonesia; description: Program bisnis rental mobil listrik dengan sistem partnership. Lingkup kerja meliputi brainstorming, pembuatan logo, fotografi, videografi, desain grafis, editing video, dan copywriting.">
+            <img src="assets/moren-01.jpg" alt="Mockup dan materi kampanye Moren Indonesia" loading="eager" fetchpriority="high" onerror="this.style.display='none';">
+            <div class="slot-guide" style="display:none;">
               <strong>[ Klik untuk Preview ]</strong><br>
-              Proyek Utama (16:9)
+              Moren Indonesia (16:9)
             </div>
           </a>
           <div class="card-body">
             <div>
-              <div class="card-meta">Sistem Identitas &middot; 2026</div>
-              <h3 class="card-title">Sistem Visual Terpadu</h3>
-              <p class="card-desc">Pengembangan logo, panduan grafis, serta penerapan konsisten pada seluruh materi cetak dan digital.</p>
+              <div class="card-meta">Brand, Campaign & Product &middot; 2025</div>
+              <h3 class="card-title">Moren Indonesia</h3>
+              <p class="card-desc">Program bisnis rental mobil listrik dengan sistem partnership, memungkinkan mitra menjalankan usaha rental tanpa mengurus perizinan, pembelian unit, servis, maupun pengelolaan SDM.</p>
             </div>
             <div class="card-spec">
-              <span>Cakupan: Logo, Grid, Tipografi</span>
-              <span>Medium: Cetak &amp; Layar</span>
+              <span>Cakupan: Logo, Fotografi, Copywriting</span>
+              <span>Medium: Kampanye Merek & Digital</span>
             </div>
           </div>
         </article>
 
-        <!-- Proyek Poster Vertikal -->
+        <!-- Proyek 2: Hobee Indonesia -->
         <article class="project-card col-span-4" data-aos="fade-up" data-aos-delay="100">
-          <a href="https://via.placeholder.com/1200x1600/002941/b6dfed?text=Seri+Poster" class="img-slot ratio-poster glightbox" data-glightbox="title: Seri Eksplorasi Tipografi; description: Eksplorasi kontras ukuran huruf dan ritme baris teks pada format poster publik.">
-            <div class="slot-guide">
+          <a href="assets/hobee-01.jpg" class="img-slot ratio-poster glightbox" data-glightbox="title: Hobee Indonesia; description: Pameran visual dan identitas jenjang hobi dengan pendekatan estetika modern.">
+            <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none';">
+            <div class="slot-guide" style="display:none;">
               <strong>[ Klik untuk Preview ]</strong><br>
-              Poster (3:4)
+              Hobee Indonesia (3:4)
             </div>
           </a>
           <div class="card-body">
             <div>
-              <div class="card-meta">Poster Cetak &middot; 2025</div>
-              <h3 class="card-title">Seri Eksplorasi Tipografi</h3>
-              <p class="card-desc">Eksplorasi kontras ukuran huruf dan ritme baris teks pada format poster publik.</p>
+              <div class="card-meta">Brand & Visual Showcase &middot; 2025</div>
+              <h3 class="card-title">Hobee Indonesia</h3>
+              <p class="card-desc">Eksplorasi identitas visual dan tata letak pameran jenjang hobi dengan pendekatan estetika yang kuat.</p>
             </div>
             <div class="card-spec">
-              <span>Cakupan: Tata Huruf, Layout</span>
-              <span>Medium: Sablon / Cetak</span>
+              <span>Cakupan: Identitas Visual, Layout</span>
+              <span>Medium: Cetak & Pameran</span>
             </div>
           </div>
         </article>
 
-        <!-- Proyek Editorial -->
-        <article class="project-card col-span-4" data-aos="fade-up">
-          <a href="https://via.placeholder.com/1200x900/002941/b6dfed?text=Katalog+Zine" class="img-slot ratio-editorial glightbox" data-glightbox="title: Katalog & Zine Mandiri; description: Penyusunan tata letak buku multi-halaman dengan perhatian khusus pada kenyamanan baca.">
-            <div class="slot-guide">
+        <!-- Proyek 3: Mobizz Indonesia -->
+        <article class="project-card col-span-12" data-aos="fade-up">
+          <a href="assets/mobizz-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital untuk Mobizz Indonesia.">
+            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="lazy" onerror="this.style.display='none';">
+            <div class="slot-guide" style="display:none;">
               <strong>[ Klik untuk Preview ]</strong><br>
-              Editorial (4:3)
+              Mobizz Indonesia (16:9)
             </div>
           </a>
           <div class="card-body">
             <div>
-              <div class="card-meta">Publikasi &middot; 2025</div>
-              <h3 class="card-title">Katalog &amp; Zine Mandiri</h3>
-              <p class="card-desc">Penyusunan tata letak buku multi-halaman dengan perhatian khusus pada kenyamanan baca dan pembagian kolom.</p>
+              <div class="card-meta">Brand & Visual Showcase &middot; 2025</div>
+              <h3 class="card-title">Mobizz Indonesia</h3>
+              <p class="card-desc">Perancangan sistem visual mobilitas dan materi promosi digital yang menekankan kejelasan informasi serta karakter jenama.</p>
             </div>
             <div class="card-spec">
-              <span>Cakupan: Grid Kolom, Jilid</span>
-              <span>Medium: Kertas Daur Ulang</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek Bujur Sangkar -->
-        <article class="project-card col-span-4" data-aos="fade-up" data-aos-delay="100">
-          <a href="https://via.placeholder.com/1200x1200/002941/b6dfed?text=Kemasan+Fisik" class="img-slot ratio-square glightbox" data-glightbox="title: Label & Kemasan Fisik; description: Perancangan label botol dan kotak kemasan produk dengan pertimbangan material.">
-            <div class="slot-guide">
-              <strong>[ Klik untuk Preview ]</strong><br>
-              Kemasan (1:1)
-            </div>
-          </a>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">Kemasan &middot; 2024</div>
-              <h3 class="card-title">Label &amp; Kemasan Fisik</h3>
-              <p class="card-desc">Perancangan label botol dan kotak kemasan produk dengan pertimbangan material dan proses cetak khusus.</p>
-            </div>
-            <div class="card-spec">
-              <span>Cakupan: Pola Lipat, Material</span>
-              <span>Medium: Dieline &amp; Foil</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek Simbol -->
-        <article class="project-card col-span-4" data-aos="fade-up" data-aos-delay="200">
-          <a href="https://via.placeholder.com/1200x900/002941/b6dfed?text=Arsip+Simbol" class="img-slot ratio-editorial glightbox" data-glightbox="title: Arsip Tanda & Piktogram; description: Koleksi studi bentuk geometris murni untuk sistem penunjuk arah.">
-            <div class="slot-guide">
-              <strong>[ Klik untuk Preview ]</strong><br>
-              Simbol (4:3)
-            </div>
-          </a>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">Simbol Visual &middot; 2024</div>
-              <h3 class="card-title">Arsip Tanda &amp; Piktogram</h3>
-              <p class="card-desc">Koleksi studi bentuk geometris murni untuk sistem penunjuk arah dan ikonografi merek.</p>
-            </div>
-            <div class="card-spec">
-              <span>Cakupan: Geometri, Ikon</span>
-              <span>Medium: Vektor &amp; Signage</span>
+              <span>Cakupan: Sistem Visual, Promosi Digital</span>
+              <span>Medium: Layar & Cetak</span>
             </div>
           </div>
         </article>
@@ -508,7 +545,7 @@
     <section id="kontak" data-aos="zoom-in">
       <div class="cta-banner">
         <h2>Punya ide proyek atau kebutuhan identitas visual?</h2>
-        <p>Mari diskusikan perancangan merek, publikasi cetak, atau arahan visual untuk karya Anda berikutnya.</p>
+        <p>Mari diskusikan perancangan jenama, publikasi, fotografi, atau arahan kreatif untuk karya Anda berikutnya.</p>
         <a href="mailto:zaidane@example.com" class="btn">Kirim Email ke Zaidane</a>
       </div>
     </section>
