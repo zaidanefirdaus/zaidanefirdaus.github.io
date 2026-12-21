@@ -73,8 +73,40 @@
 
     /* Hero Section */
     header.hero {
-      padding: 88px 0 56px 0;
-      max-width: 860px;
+      padding: 72px 0 56px 0;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content {
+      max-width: 680px;
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent 58%, rgba(0, 41, 65, 0.72) 84%, var(--bg) 100%);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .hero-media .slot-guide {
+      position: relative;
+      z-index: 2;
     }
     .badge {
       display: inline-block;
@@ -247,6 +279,15 @@
     .col-span-4 { grid-column: span 4; }
 
     @media (max-width: 900px) {
+      header.hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 48px 0 40px 0;
+      }
+      .hero-media {
+        max-width: 420px;
+        margin: 0 auto;
+      }
       .col-span-12, .col-span-8, .col-span-6, .col-span-4 { grid-column: span 12; }
       h1 { font-size: 2.6rem; }
     }
@@ -614,14 +655,23 @@
 
   <div class="container">
     <header class="hero" data-aos="fade-up">
-      <span class="badge">Perancang Grafis dan Identitas Visual</span>
-      <h1>Membangun identitas visual, tata letak, dan narasi merek dengan <span>karakter tegas</span>.</h1>
-      <p class="lead">
-        Arsip proyek dan studi kasus oleh Zaidane Firdaus. Berfokus pada perancangan identitas merek, sistem visual, fotografi, dan penyuntingan video yang mengutamakan fungsi serta kejelasan.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#karya">Lihat Koleksi Karya</a>
-        <a class="btn btn-secondary" href="#kontak">Mulai Diskusi</a>
+      <div class="hero-content">
+        <span class="badge">Perancang Grafis dan Identitas Visual</span>
+        <h1>Membangun identitas visual, tata letak, dan narasi merek dengan <span>karakter tegas</span>.</h1>
+        <p class="lead">
+          Arsip proyek dan studi kasus oleh Zaidane Firdaus. Berfokus pada perancangan identitas merek, sistem visual, fotografi, dan penyuntingan video yang mengutamakan fungsi serta kejelasan.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#karya">Lihat Koleksi Karya</a>
+          <a class="btn btn-secondary" href="#kontak">Mulai Diskusi</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="zaidane-hero.jpeg" alt="Potret Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="slot-guide">
+          <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
+          Foto Hero (3:4) &mdash; Letakkan file gambar asli di `zaidane-hero.jpeg`
+        </div>
       </div>
     </header>
 
