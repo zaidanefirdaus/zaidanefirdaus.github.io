@@ -137,7 +137,7 @@
       border-color: var(--text);
     }
 
-    /* Penanda Bagian Editorial */
+    /* Penanda Bagian Editorial dengan scroll-margin-top */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -147,6 +147,7 @@
       margin: 80px 0 32px 0;
       flex-wrap: wrap;
       gap: 12px;
+      scroll-margin-top: 96px;
     }
     .section-header h2 {
       font-size: 2rem;
@@ -239,16 +240,17 @@
     }
 
     /* Pembagian Kolom Editorial */
+    .col-span-12 { grid-column: span 12; }
     .col-span-8 { grid-column: span 8; }
-    .col-span-4 { grid-column: span 4; }
     .col-span-6 { grid-column: span 6; }
+    .col-span-4 { grid-column: span 4; }
 
     @media (max-width: 900px) {
-      .col-span-8, .col-span-4, .col-span-6 { grid-column: span 12; }
+      .col-span-12, .col-span-8, .col-span-6, .col-span-4 { grid-column: span 12; }
       h1 { font-size: 2.6rem; }
     }
 
-    /* Tempat Gambar dengan Rasio Spesifik */
+    /* Tempat Gambar dengan Rasio Spesifik (padding dihapus untuk bungkus img penuh) */
     .img-slot {
       width: 100%;
       background: rgba(182, 223, 237, 0.08);
@@ -258,16 +260,15 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
       position: relative;
       cursor: zoom-in;
       text-decoration: none;
       color: inherit;
+      overflow: hidden;
     }
     .ratio-wide { aspect-ratio: 16 / 9; }
-    .ratio-poster { aspect-ratio: 3 / 4; }
     .ratio-editorial { aspect-ratio: 4 / 3; }
-    .ratio-square { aspect-ratio: 1 / 1; }
+    .ratio-poster { aspect-ratio: 3 / 4; }
 
     .img-slot img {
       width: 100%;
@@ -284,15 +285,21 @@
       font-size: 13px;
       color: var(--text-muted);
       border: 1px dashed var(--border);
-      padding: 14px 20px;
+      padding: 24px;
       border-radius: 6px;
       background: var(--bg);
       line-height: 1.4;
-      pointer-events: none;
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
     }
 
     .card-body {
-      padding: 24px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -307,27 +314,32 @@
       font-weight: 700;
     }
     .card-title {
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 800;
       color: var(--text);
     }
     .card-desc {
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
+      margin-bottom: 20px;
+      line-height: 1.6;
     }
     .card-spec {
       font-size: 12px;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 14px;
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Blok Ajakan Diskusi / CTA */
+    /* Blok Ajakan Diskusi / CTA dengan scroll-margin-top */
+    #kontak {
+      scroll-margin-top: 96px;
+    }
     .cta-banner {
       background: rgba(182, 223, 237, 0.03);
       border: 1px solid var(--accent);
@@ -403,10 +415,10 @@
 
   <div class="container">
     <header class="hero" data-aos="fade-up">
-      <span class="badge">Perancang Grafis &middot; Identitas Visual &middot; Kreatif</span>
-      <h1>Membangun ide produk, identitas visual, dan narasi merek dengan <span>karakter tegas</span>.</h1>
+      <span class="badge">Perancang Grafis dan Identitas Visual</span>
+      <h1>Membangun identitas visual, tata letak, dan narasi merek dengan <span>karakter tegas</span>.</h1>
       <p class="lead">
-        Ruang pamer karya terkurasi oleh Zaidane Firdaus. Berfokus pada proses kreatif mulai dari pencarian ide, perancangan identitas merek, fotografi, hingga penyuntingan video.
+        Arsip proyek dan studi kasus oleh Zaidane Firdaus. Berfokus pada perancangan identitas merek, sistem visual, fotografi, dan penyuntingan video yang mengutamakan fungsi serta kejelasan.
       </p>
       <div class="hero-actions">
         <a class="btn" href="#karya">Lihat Koleksi Karya</a>
@@ -472,20 +484,46 @@
     <section aria-labelledby="karya">
       <div class="editorial-grid">
         
-        <!-- Proyek 1: Moren Indonesia -->
-        <article class="project-card col-span-8" data-aos="fade-up">
-          <a href="assets/moren-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: Moren Indonesia; description: Program bisnis rental mobil listrik dengan sistem partnership. Lingkup kerja meliputi brainstorming, pembuatan logo, fotografi, videografi, desain grafis, editing video, dan copywriting.">
-            <img src="assets/moren-01.jpg" alt="Mockup dan materi kampanye Moren Indonesia" loading="eager" fetchpriority="high" onerror="this.style.display='none';">
-            <div class="slot-guide" style="display:none;">
-              <strong>[ Klik untuk Preview ]</strong><br>
-              Moren Indonesia (16:9)
+        <!-- Studi Kasus Utama (01): Mobizz Indonesia -->
+        <article class="project-card col-span-12" data-aos="fade-up">
+          <a href="assets/mobizz-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: 01. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital. Mengatasi tantangan kejelasan informasi layanan transportasi urban melalui struktur visual yang terarah.">
+            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
+              Mobizz Indonesia (16:9) &mdash; Letakkan file gambar asli di `assets/mobizz-01.jpg`
             </div>
           </a>
           <div class="card-body">
             <div>
-              <div class="card-meta">Brand, Campaign & Product &middot; 2025</div>
+              <div class="card-meta">01 &middot; Sistem Visual Mobilitas &middot; 2025</div>
+              <h3 class="card-title">Mobizz Indonesia</h3>
+              <p class="card-desc">
+                Perancangan sistem visual mobilitas dan materi promosi digital. Studi kasus ini meneliti penyelesaian masalah kejelasan informasi layanan transportasi urban melalui struktur tipografi dan hierarki tata letak yang konsisten.
+              </p>
+            </div>
+            <div class="card-spec">
+              <span>Peran: Perancang Identitas & Visual</span>
+              <span>Output: Panduan Merek & Aset Promosi</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 02: Moren Indonesia -->
+        <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="100">
+          <a href="assets/moren-01.jpg" class="img-slot ratio-editorial glightbox" data-glightbox="title: 02. Moren Indonesia; description: Program bisnis rental mobil listrik dengan sistem kemitraan. Ruang lingkup meliputi riset ide, pembuatan logo, fotografi, videografi, desain grafis, editing video, dan copywriting.">
+            <img src="assets/moren-01.jpg" alt="Mockup dan materi kampanye Moren Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
+              Moren Indonesia (4:3) &mdash; Letakkan file gambar asli di `assets/moren-01.jpg`
+            </div>
+          </a>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">02 &middot; Brand, Campaign & Product &middot; 2025–Sekarang</div>
               <h3 class="card-title">Moren Indonesia</h3>
-              <p class="card-desc">Program bisnis rental mobil listrik dengan sistem partnership, memungkinkan mitra menjalankan usaha rental tanpa mengurus perizinan, pembelian unit, servis, maupun pengelolaan SDM.</p>
+              <p class="card-desc">
+                Program bisnis rental mobil listrik dengan sistem kemitraan. Mitra dapat menjalankan usaha rental tanpa mengurus perizinan, pembelian unit, servis, pajak, maupun pengelolaan SDM. Ruang lingkup meliputi riset ide, pembuatan logo, fotografi, videografi, desain grafis, penyuntingan video, dan penulisan naskah pemasaran.
+              </p>
             </div>
             <div class="card-spec">
               <span>Cakupan: Logo, Fotografi, Copywriting</span>
@@ -494,46 +532,26 @@
           </div>
         </article>
 
-        <!-- Proyek 2: Hobee Indonesia -->
-        <article class="project-card col-span-4" data-aos="fade-up" data-aos-delay="100">
-          <a href="assets/hobee-01.jpg" class="img-slot ratio-poster glightbox" data-glightbox="title: Hobee Indonesia; description: Pameran visual dan identitas jenjang hobi dengan pendekatan estetika modern.">
-            <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none';">
-            <div class="slot-guide" style="display:none;">
-              <strong>[ Klik untuk Preview ]</strong><br>
-              Hobee Indonesia (3:4)
+        <!-- Proyek 03: Hobee Indonesia -->
+        <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="200">
+          <a href="assets/hobee-01.jpg" class="img-slot ratio-editorial glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
+            <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
+              Hobee Indonesia (4:3) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
             </div>
           </a>
           <div class="card-body">
             <div>
-              <div class="card-meta">Brand & Visual Showcase &middot; 2025</div>
+              <div class="card-meta">03 &middot; Brand & Visual Showcase &middot; 2025</div>
               <h3 class="card-title">Hobee Indonesia</h3>
-              <p class="card-desc">Eksplorasi identitas visual dan tata letak pameran jenjang hobi dengan pendekatan estetika yang kuat.</p>
+              <p class="card-desc">
+                Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur. Proyek ini berfokus pada ritme grid, kejelasan informasi, serta pemilihan tipografi yang memperkuat karakter jenama.
+              </p>
             </div>
             <div class="card-spec">
               <span>Cakupan: Identitas Visual, Layout</span>
               <span>Medium: Cetak & Pameran</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 3: Mobizz Indonesia -->
-        <article class="project-card col-span-12" data-aos="fade-up">
-          <a href="assets/mobizz-01.jpg" class="img-slot ratio-wide glightbox" data-glightbox="title: Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital untuk Mobizz Indonesia.">
-            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="lazy" onerror="this.style.display='none';">
-            <div class="slot-guide" style="display:none;">
-              <strong>[ Klik untuk Preview ]</strong><br>
-              Mobizz Indonesia (16:9)
-            </div>
-          </a>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">Brand & Visual Showcase &middot; 2025</div>
-              <h3 class="card-title">Mobizz Indonesia</h3>
-              <p class="card-desc">Perancangan sistem visual mobilitas dan materi promosi digital yang menekankan kejelasan informasi serta karakter jenama.</p>
-            </div>
-            <div class="card-spec">
-              <span>Cakupan: Sistem Visual, Promosi Digital</span>
-              <span>Medium: Layar & Cetak</span>
             </div>
           </div>
         </article>
@@ -546,13 +564,13 @@
       <div class="cta-banner">
         <h2>Punya ide proyek atau kebutuhan identitas visual?</h2>
         <p>Mari diskusikan perancangan jenama, publikasi, fotografi, atau arahan kreatif untuk karya Anda berikutnya.</p>
-        <a href="mailto:zaidane@example.com" class="btn">Kirim Email ke Zaidane</a>
+        <a href="mailto:ganti-dengan-email-anda@example.com" class="btn">Kirim Email ke Zaidane</a>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Desainer Grafis &amp; Perancang Visual
+        &copy; 2026 Zaidane Firdaus &middot; Desainer Grafis dan Perancang Visual
       </div>
       <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
         Kembali ke Atas &uarr;
