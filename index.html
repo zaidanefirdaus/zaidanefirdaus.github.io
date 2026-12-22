@@ -593,6 +593,59 @@
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      padding: 32px 68px 26px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .modal-header h3 {
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+    .modal-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+    .modal-scope-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .modal-scope-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-scope-list li::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .modal-split {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
     }
@@ -759,7 +812,10 @@
       }
     }
     @media (max-width: 820px) {
-      .modal-container {
+      .modal-header {
+        padding: 28px 52px 22px 24px;
+      }
+      .modal-split {
         grid-template-columns: 1fr;
       }
       .modal-left {
@@ -861,14 +917,12 @@
             </div>
           </div>
           <div>
-            <div class="work-meta">01 &middot; Brand &amp; Campaign &middot; 2025&ndash;Sekarang</div>
             <h3 class="work-title">
               <button type="button" class="work-title-btn" id="open-moren-modal-title">Moren Indonesia</button>
             </h3>
             <p class="work-desc">
-              Program rental mobil listrik sistem kemitraan. Menggarap identitas visual, materi kampanye, foto, video, hingga copywriting digital.
+              Rental mobil listrik sistem kemitraan tanpa ribet operasional.
             </p>
-            <div class="work-scope">Logo &middot; Fotografi &middot; Reels &middot; Copywriting</div>
           </div>
         </article>
 
@@ -1036,50 +1090,68 @@
     <div class="modal-container">
       <button class="modal-close" id="close-moren-modal" type="button" aria-label="Tutup modal">&times;</button>
 
-      <div class="modal-left">
-        <a class="modal-img-box glightbox-modal" href="assets/moren-01.png">
-          <img src="assets/moren-01.png" alt="Moren Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="slot-guide">
-            <strong>[ Gambar Belum Ada ]</strong>
-            <span><code>assets/moren-01.png</code></span>
-          </div>
-        </a>
-        <a class="modal-img-box glightbox-modal" href="assets/moren-02.png">
-          <img src="assets/moren-02.png" alt="Moren Indonesia 02" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="slot-guide">
-            <strong>[ Gambar Belum Ada ]</strong>
-            <span><code>assets/moren-02.png</code></span>
-          </div>
-        </a>
-        <a class="modal-img-box glightbox-modal" href="assets/moren-03.png">
-          <img src="assets/moren-03.png" alt="Moren Indonesia 03" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="slot-guide">
-            <strong>[ Gambar Belum Ada ]</strong>
-            <span><code>assets/moren-03.png</code></span>
-          </div>
-        </a>
-        <a class="modal-img-box glightbox-modal" href="assets/moren-04.png">
-          <img src="assets/moren-04.png" alt="Moren Indonesia 04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="slot-guide">
-            <strong>[ Gambar Belum Ada ]</strong>
-            <span><code>assets/moren-04.png</code></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="modal-right">
-        <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="reels-cover-link" aria-label="Tonton Reels Moren Indonesia di Instagram">
-          <img src="assets/coverreelmoren-01.png" alt="Cover Reels Moren Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="slot-guide">
-            <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-            <span>Reels Cover (9:16) &mdash; <code>assets/coverreelmoren-01.png</code></span>
-          </div>
-          <span class="reels-badge">IG Reels</span>
-          <div class="play-icon" aria-hidden="true">&#9654;</div>
-        </a>
+      <header class="modal-header">
+        <div class="modal-eyebrow">01 &middot; Brand &amp; Campaign &middot; 2025&ndash;Sekarang</div>
         <h3 id="moren-modal-title">Moren Indonesia</h3>
-        <p>Lihat bagaimana narasi mobilitas listrik dikemas lewat konten visual yang dinamis di Instagram Reels.</p>
-        <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="btn" id="reels-btn" style="width:100%;">Buka Reels &#8599;</a>
+        <p class="modal-desc">
+          Program bisnis rental mobil listrik dengan sistem kemitraan yang memudahkan mitra menjalankan rental tanpa repot mengurus perizinan, pembelian unit, servis, pajak tahunan, operasional, maupun SDM.
+        </p>
+        <ul class="modal-scope-list" aria-label="Peran dan ruang lingkup pekerjaan">
+          <li>Brainstorming</li>
+          <li>Logo Making</li>
+          <li>Photography</li>
+          <li>Videography</li>
+          <li>Graphic Design</li>
+          <li>Video Editing</li>
+          <li>Copywriting</li>
+        </ul>
+      </header>
+
+      <div class="modal-split">
+        <div class="modal-left">
+          <a class="modal-img-box glightbox-modal" href="assets/moren-01.png">
+            <img src="assets/moren-01.png" alt="Moren Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/moren-01.png</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-modal" href="assets/moren-02.png">
+            <img src="assets/moren-02.png" alt="Moren Indonesia 02" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/moren-02.png</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-modal" href="assets/moren-03.png">
+            <img src="assets/moren-03.png" alt="Moren Indonesia 03" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/moren-03.png</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-modal" href="assets/moren-04.png">
+            <img src="assets/moren-04.png" alt="Moren Indonesia 04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/moren-04.png</code></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="modal-right">
+          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="reels-cover-link" aria-label="Tonton Reels Moren Indonesia di Instagram">
+            <img src="assets/coverreelmoren-01.png" alt="Cover Reels Moren Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Reels Cover (9:16) &mdash; <code>assets/coverreelmoren-01.png</code></span>
+            </div>
+            <span class="reels-badge">IG Reels</span>
+            <div class="play-icon" aria-hidden="true">&#9654;</div>
+          </a>
+          <p>Lihat bagaimana narasi mobilitas listrik dikemas lewat konten visual yang dinamis di Instagram Reels.</p>
+          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="btn" id="reels-btn" style="width:100%;">Buka Reels &#8599;</a>
+        </div>
       </div>
     </div>
   </div>
