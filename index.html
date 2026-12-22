@@ -926,22 +926,39 @@
           </div>
         </article>
 
-        <!-- Proyek 02: Mobizz Indonesia -->
+        <!-- Proyek 02: Mobizz Indonesia (Auto-Slider 1:1 + Split Modal) -->
         <article class="work-item" data-aos="fade-up" data-aos-delay="80">
-          <div class="work-thumb glightbox" data-glightbox="title: 02. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital.">
-            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="slot-guide">
+          <div class="work-thumb" id="open-mobizz-modal" role="button" tabindex="0" aria-label="Buka galeri Mobizz Indonesia">
+            <div class="slider-wrapper" id="mobizz-slider">
+              <div class="slider-track">
+                <div class="slide"><img src="assets/mobizz-01.jpg" alt="Mobizz Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
+                <div class="slide"><img src="assets/mobizz-02.jpg" alt="Mobizz Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
+                <div class="slide"><img src="assets/mobizz-03.jpg" alt="Mobizz Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
+                <div class="slide"><img src="assets/mobizz-04.jpg" alt="Mobizz Slide 4" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
+              </div>
+              <div class="slider-nav">
+                <button class="slider-btn prev" type="button" aria-label="Slide sebelumnya">&lt;</button>
+                <button class="slider-btn next" type="button" aria-label="Slide berikutnya">&gt;</button>
+              </div>
+              <div class="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+              </div>
+            </div>
+            <div class="slot-guide" id="mobizz-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-              <span>Mobizz Indonesia (1:1) &mdash; <code>assets/mobizz-01.jpg</code></span>
+              <span>Mobizz Indonesia (1:1) &mdash; <code>assets/mobizz-01.jpg</code> s.d. <code>04.jpg</code></span>
             </div>
           </div>
           <div>
-            <div class="work-meta">02 &middot; Sistem Visual &middot; 2025</div>
-            <h3 class="work-title">Mobizz Indonesia</h3>
+            <h3 class="work-title">
+              <button type="button" class="work-title-btn" id="open-mobizz-modal-title">Mobizz Indonesia</button>
+            </h3>
             <p class="work-desc">
-              Sistem visual mobilitas dan materi promosi digital yang menonjolkan kejelasan informasi lewat tipografi dan ritme tata letak.
+              Sistem visual mobilitas dan materi promosi digital.
             </p>
-            <div class="work-scope">Identitas Visual &middot; Aset Promosi</div>
           </div>
         </article>
 
@@ -1156,6 +1173,72 @@
     </div>
   </div>
 
+  <!-- Custom Split Gallery Modal for Mobizz -->
+  <div class="modal-overlay" id="mobizz-modal" role="dialog" aria-modal="true" aria-labelledby="mobizz-modal-title">
+    <div class="modal-container">
+      <button class="modal-close" id="close-mobizz-modal" type="button" aria-label="Tutup modal">&times;</button>
+
+      <header class="modal-header">
+        <div class="modal-eyebrow">02 &middot; Sistem Visual &middot; 2025</div>
+        <h3 id="mobizz-modal-title">Mobizz Indonesia</h3>
+        <p class="modal-desc">
+          Sistem visual mobilitas dan materi promosi digital yang menonjolkan kejelasan informasi lewat tipografi dan ritme tata letak yang konsisten.
+        </p>
+        <ul class="modal-scope-list" aria-label="Peran dan ruang lingkup pekerjaan">
+          <li>Identitas Visual</li>
+          <li>Aset Promosi</li>
+        </ul>
+      </header>
+
+      <div class="modal-split">
+        <div class="modal-left">
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-01.jpg">
+            <img src="assets/mobizz-01.jpg" alt="Mobizz Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/mobizz-01.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-02.jpg">
+            <img src="assets/mobizz-02.jpg" alt="Mobizz Indonesia 02" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/mobizz-02.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-03.jpg">
+            <img src="assets/mobizz-03.jpg" alt="Mobizz Indonesia 03" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/mobizz-03.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-04.jpg">
+            <img src="assets/mobizz-04.jpg" alt="Mobizz Indonesia 04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/mobizz-04.jpg</code></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="modal-right">
+          <a href="https://www.instagram.com/p/DYcjGC9yVp8/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="mobizz-reels-cover-link" aria-label="Tonton Reels Mobizz Indonesia di Instagram">
+            <img src="assets/coverreelmobizz-01.jpeg" alt="Cover Reels Mobizz Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Reels Cover (9:16) &mdash; <code>assets/coverreelmobizz-01.jpeg</code></span>
+            </div>
+            <span class="reels-badge">IG Reels</span>
+            <div class="play-icon" aria-hidden="true">&#9654;</div>
+          </a>
+          <p>Konten video pendek dan materi promosi digital Mobizz Indonesia di Instagram Reels.</p>
+          <a href="https://www.instagram.com/p/DYcjGC9yVp8/" target="_blank" rel="noopener noreferrer" class="btn" id="mobizz-reels-btn" style="width:100%;">Buka Reels &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- CDN: GLightbox JS -->
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
   <!-- CDN: AOS JS -->
@@ -1182,126 +1265,148 @@
       touchNavigation: true,
       loop: true
     });
-
-    // Modal Logic for Moren
-    const morenModal = document.getElementById('moren-modal');
-    const openModalBtn = document.getElementById('open-moren-modal');
-    const openModalTitleBtn = document.getElementById('open-moren-modal-title');
-    const closeModalBtn = document.getElementById('close-moren-modal');
-    const reelsBtn = document.getElementById('reels-btn');
-    const reelsCoverLink = document.getElementById('reels-cover-link');
-
-    function openMorenModal() {
-      morenModal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMorenModal() {
-      morenModal.style.display = 'none';
-      document.body.style.overflow = 'auto';
-    }
-
-    openModalBtn.addEventListener('click', openMorenModal);
-    openModalBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openMorenModal();
-      }
+    GLightbox({
+      selector: '.glightbox-mobizz-modal',
+      touchNavigation: true,
+      loop: true
     });
-    openModalTitleBtn.addEventListener('click', openMorenModal);
-    closeModalBtn.addEventListener('click', closeMorenModal);
 
-    morenModal.addEventListener('click', (e) => {
-      if (e.target === morenModal) {
-        closeMorenModal();
+    // Helper Modal Reusable
+    const allModals = [];
+    function setupModal({ modalId, triggerIds, closeBtnId, stopPropIds = [] }) {
+      const modal = document.getElementById(modalId);
+      const closeBtn = document.getElementById(closeBtnId);
+      if (!modal || !closeBtn) return;
+
+      allModals.push(modal);
+
+      function open() {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
       }
+      function close() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+
+      triggerIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+
+      stopPropIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => e.stopPropagation());
+      });
+    }
+
+    setupModal({
+      modalId: 'moren-modal',
+      triggerIds: ['open-moren-modal', 'open-moren-modal-title'],
+      closeBtnId: 'close-moren-modal',
+      stopPropIds: ['reels-btn', 'reels-cover-link']
+    });
+
+    setupModal({
+      modalId: 'mobizz-modal',
+      triggerIds: ['open-mobizz-modal', 'open-mobizz-modal-title'],
+      closeBtnId: 'close-mobizz-modal',
+      stopPropIds: ['mobizz-reels-btn', 'mobizz-reels-cover-link']
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && morenModal.style.display === 'flex') {
-        closeMorenModal();
+      if (e.key === 'Escape') {
+        allModals.forEach((modal) => {
+          if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+          }
+        });
       }
     });
 
-    reelsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
+    // Helper Slider Reusable
+    function initSlider(wrapperId) {
+      const wrapper = document.getElementById(wrapperId);
+      if (!wrapper) return;
+      const track = wrapper.querySelector('.slider-track');
+      const slides = wrapper.querySelectorAll('.slide');
+      const dots = wrapper.querySelectorAll('.dot');
+      const prevBtn = wrapper.querySelector('.slider-btn.prev');
+      const nextBtn = wrapper.querySelector('.slider-btn.next');
+      const total = slides.length;
+      let currentSlide = 0;
+      let intervalId;
 
-    reelsCoverLink.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
+      function update() {
+        track.style.transform = `translateX(-${currentSlide * 25}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+      }
+      function next() {
+        currentSlide = (currentSlide + 1) % total;
+        update();
+      }
+      function prev() {
+        currentSlide = (currentSlide - 1 + total) % total;
+        update();
+      }
+      function start() { intervalId = setInterval(next, 4000); }
+      function stop() { clearInterval(intervalId); }
 
-    // Slider Logic for Moren
-    const sliderTrack = document.querySelector('.slider-track');
-    const dots = document.querySelectorAll('.dot');
-    const prevBtn = document.querySelector('.slider-btn.prev');
-    const nextBtn = document.querySelector('.slider-btn.next');
-    let currentSlide = 0;
-    let slideInterval;
-
-    function updateSlider() {
-      sliderTrack.style.transform = `translateX(-${currentSlide * 25}%)`;
-      dots.forEach(dot => dot.classList.remove('active'));
-      dots[currentSlide].classList.add('active');
-    }
-
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % 4;
-      updateSlider();
-    }
-
-    function prevSlide() {
-      currentSlide = (currentSlide - 1 + 4) % 4;
-      updateSlider();
-    }
-
-    function startAutoSlide() {
-      slideInterval = setInterval(nextSlide, 4000);
-    }
-
-    function stopAutoSlide() {
-      clearInterval(slideInterval);
-    }
-
-    nextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      nextSlide();
-      stopAutoSlide();
-      startAutoSlide();
-    });
-
-    prevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      prevSlide();
-      stopAutoSlide();
-      startAutoSlide();
-    });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', (e) => {
+      nextBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        currentSlide = index;
-        updateSlider();
-        stopAutoSlide();
-        startAutoSlide();
+        next();
+        stop();
+        start();
       });
-    });
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        prev();
+        stop();
+        start();
+      });
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentSlide = idx;
+          update();
+          stop();
+          start();
+        });
+      });
 
-    const sliderWrapper = document.getElementById('moren-slider');
-    sliderWrapper.addEventListener('mouseenter', stopAutoSlide);
-    sliderWrapper.addEventListener('mouseleave', startAutoSlide);
+      wrapper.addEventListener('mouseenter', stop);
+      wrapper.addEventListener('mouseleave', start);
+      start();
+    }
 
-    startAutoSlide();
-
-    // Fallback Logic for Slider
-    function checkAllSlidesHidden() {
-      const slides = document.querySelectorAll('.slide img');
-      const allHidden = Array.from(slides).every(img => img.style.display === 'none');
+    function checkAllSlidesHidden(wrapperId = 'moren-slider', fallbackId = 'moren-fallback') {
+      const wrapper = document.getElementById(wrapperId);
+      const fallback = document.getElementById(fallbackId);
+      if (!wrapper || !fallback) return;
+      const imgs = wrapper.querySelectorAll('.slide img');
+      const allHidden = Array.from(imgs).every((img) => img.style.display === 'none');
       if (allHidden) {
-        document.getElementById('moren-slider').style.display = 'none';
-        document.getElementById('moren-fallback').style.display = 'flex';
+        wrapper.style.display = 'none';
+        fallback.style.display = 'flex';
       }
     }
+
+    initSlider('moren-slider');
+    initSlider('mobizz-slider');
 
     // Tombol Kembali ke Atas
     document.getElementById('backToTopBtn').addEventListener('click', () => {
