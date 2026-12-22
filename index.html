@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus — Desainer Grafis & Identitas Visual</title>
+  <title>Zaidane Firdaus — Graphic Designer & Visual Identity</title>
 
   <!-- CDN: GLightbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
@@ -573,7 +573,43 @@
       outline-offset: 2px;
     }
 
-    /* Custom Split Gallery Modal (Moren) */
+    /* Language Toggle */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .lang-toggle {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      gap: 6px;
+      transition: all 0.2s ease;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .lang-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .lang-toggle span {
+      opacity: 0.35;
+    }
+    .lang-toggle span.active {
+      opacity: 1;
+      color: var(--accent);
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -860,33 +896,39 @@
 </head>
 <body>
 
-  <nav class="nav-bar" aria-label="Navigasi Utama">
+  <nav class="nav-bar" aria-label="Primary Navigation">
     <a href="#" class="nav-logo">Zaidane Firdaus</a>
-    <ul class="nav-links">
-      <li><a href="#karya">Karya</a></li>
-      <li><a href="#fokus">Disiplin</a></li>
-      <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#kontak">Kontak</a></li>
-    </ul>
+    <div class="nav-actions">
+      <ul class="nav-links">
+        <li><a href="#karya">Works</a></li>
+        <li><a href="#fokus">Skills</a></li>
+        <li><a href="#tentang">About</a></li>
+        <li><a href="#kontak">Contact</a></li>
+      </ul>
+      <button type="button" class="lang-toggle" id="lang-switch" aria-label="Switch language (EN/ID)" aria-pressed="false">
+        <span id="lang-en" class="active">EN</span>
+        <span>/</span>
+        <span id="lang-id">ID</span>
+      </button>
+    </div>
   </nav>
 
   <div class="container">
     <!-- HERO: 7fr teks kiri, 5fr foto kanan -->
     <header class="hero" data-aos="fade-up">
       <div class="hero-content">
-        <span class="hero-greeting">Halo, saya Zaidane</span>
-        <h1>Merancang identitas visual & cerita merek yang <span>nggak basa-basi</span>.</h1>
-        <p class="lead">
-          Desainer grafis dan pengarah kreatif di Jakarta. Suka ngolah ide dari nol—mulai dari branding, tata letak, foto, video, sampai copy—biar pesan brand langsung kena sasaran.
+        <span class="hero-greeting" data-i18n="hero-greeting">CREATIVE &amp; VISUAL DESIGN</span>
+        <h1 data-i18n="hero-title">Building visual identities &amp; brands that <span>earn attention.</span></h1>
+        <p class="lead" data-i18n="hero-lead">
+          Multidisciplinary designer from Jakarta turning raw briefs into cohesive visuals, edits, and copy without bloated agency fluff.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="#karya">Lihat Karya</a>
-          <a class="btn btn-secondary" href="#kontak">Ajak Ngobrol</a>
+          <a class="btn" href="#karya" data-i18n="hero-btn-works">Explore Works</a>
+          <a class="btn btn-secondary" href="#kontak" data-i18n="hero-btn-talk">Get in Touch</a>
         </div>
-        <div class="hero-socials" aria-label="Tautan Sosial dan Kontak Langsung">
+        <div class="hero-socials" aria-label="Direct contact links">
           <a href="mailto:ganti-dengan-email-anda@example.com">Email</a>
-          <a href="https://www.instagram.com/suadrifenadiaz/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
-          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer">Reels Pilihan &#8599;</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
         </div>
       </div>
       <div class="hero-media">
@@ -900,8 +942,8 @@
 
     <!-- WORK / KOLEKSI KARYA -->
     <div class="section-header" id="karya" data-aos="fade-right">
-      <h2>Karya Pilihan</h2>
-      <span class="section-tag">Arsip 01 &ndash; 03</span>
+      <h2 data-i18n="works-title">Selected Works</h2>
+      <span class="section-tag" data-i18n="works-tag">Archive 01 &ndash; 03</span>
     </div>
 
     <section aria-labelledby="karya">
@@ -936,11 +978,12 @@
             </div>
           </div>
           <div>
+            <div class="work-meta" data-i18n="work-meta-moren">Brand Identity &amp; Visual System</div>
             <h3 class="work-title">
               <button type="button" class="work-title-btn" id="open-moren-modal-title">Moren Indonesia</button>
             </h3>
-            <p class="work-desc">
-              Rental mobil listrik sistem kemitraan tanpa ribet operasional.
+            <p class="work-desc" data-i18n="work-desc-moren">
+              Building the foundational logo, tone, color system, and core assets so the brand stays consistent across touchpoints.
             </p>
           </div>
         </article>
@@ -974,11 +1017,12 @@
             </div>
           </div>
           <div>
+            <div class="work-meta" data-i18n="work-meta-mobizz">Product Framing &amp; Multi-Channel Campaign</div>
             <h3 class="work-title">
               <button type="button" class="work-title-btn" id="open-mobizz-modal-title">Mobizz Indonesia</button>
             </h3>
-            <p class="work-desc">
-              Sistem visual mobilitas dan materi promosi digital.
+            <p class="work-desc" data-i18n="work-desc-mobizz">
+              Translating product positioning into structured visuals, shoots, edits, and publishing flows built for broader reach.
             </p>
           </div>
         </article>
@@ -1012,11 +1056,12 @@
             </div>
           </div>
           <div>
+            <div class="work-meta" data-i18n="work-meta-hobee">Content Production &amp; Account Continuity</div>
             <h3 class="work-title">
               <button type="button" class="work-title-btn" id="open-hobee-modal-title">Hobee Indonesia</button>
             </h3>
-            <p class="work-desc">
-              Eksplorasi identitas hobi dan tata letak pameran visual.
+            <p class="work-desc" data-i18n="work-desc-hobee">
+              Running fast ideation, shooting, editing, scheduling, and ongoing account upkeep without losing visual cohesion.
             </p>
           </div>
         </article>
@@ -1026,8 +1071,8 @@
 
     <!-- SERVICES (FOKUS & DISIPLIN) — FRAMELESS -->
     <div class="section-header" id="fokus" data-aos="fade-right">
-      <h2>Fokus &amp; Disiplin</h2>
-      <span class="section-tag">Layanan Kreatif</span>
+      <h2 data-i18n="fokus_h2">Focus &amp; Disciplines</h2>
+      <span class="section-tag" data-i18n="fokus_tag">Creative Services</span>
     </div>
 
     <section aria-labelledby="fokus" data-aos="fade-up">
@@ -1035,43 +1080,43 @@
         <li class="service-row">
           <span class="service-num">01</span>
           <div>
-            <div class="service-title">Ideasi Produk &amp; Jasa</div>
-            <p class="service-desc">Merumuskan konsep produk, sudut pandang kampanye, dan positioning merek dari tahap awal.</p>
+            <div class="service-title" data-i18n="svc1_title">Product &amp; Service Ideation</div>
+            <p class="service-desc" data-i18n="svc1_desc">Shaping product concepts, campaign angles, and brand positioning from day one.</p>
           </div>
         </li>
         <li class="service-row">
           <span class="service-num">02</span>
           <div>
-            <div class="service-title">Branding &amp; Identitas Visual</div>
-            <p class="service-desc">Merancang logo, palet warna, tipografi, dan aturan visual yang konsisten dipakai lintas kanal.</p>
+            <div class="service-title" data-i18n="svc2_title">Branding &amp; Visual Identity</div>
+            <p class="service-desc" data-i18n="svc2_desc">Designing logos, color palettes, typography, and consistent visual systems across channels.</p>
           </div>
         </li>
         <li class="service-row">
           <span class="service-num">03</span>
           <div>
-            <div class="service-title">Desain Grafis &amp; Tata Letak</div>
-            <p class="service-desc">Konten sosial media, materi promosi digital, deck presentasi, hingga kebutuhan cetak.</p>
+            <div class="service-title" data-i18n="svc3_title">Graphic Design &amp; Layout</div>
+            <p class="service-desc" data-i18n="svc3_desc">Social media content, digital promo assets, pitch decks, and print materials.</p>
           </div>
         </li>
         <li class="service-row">
           <span class="service-num">04</span>
           <div>
-            <div class="service-title">Fotografi &amp; Videografi</div>
-            <p class="service-desc">Pengambilan visual produk dan lifestyle yang siap langsung diolah untuk kebutuhan kampanye.</p>
+            <div class="service-title" data-i18n="svc4_title">Photography &amp; Videography</div>
+            <p class="service-desc" data-i18n="svc4_desc">Product and lifestyle shoots ready to be crafted into campaign visuals.</p>
           </div>
         </li>
         <li class="service-row">
           <span class="service-num">05</span>
           <div>
-            <div class="service-title">Penyuntingan Video</div>
-            <p class="service-desc">Editing video pendek, Reels, dan materi promosi dengan tempo dinamis dan narasi yang jelas.</p>
+            <div class="service-title" data-i18n="svc5_title">Video Editing</div>
+            <p class="service-desc" data-i18n="svc5_desc">Short-form videos, Reels, and promos with sharp pacing and clear storytelling.</p>
           </div>
         </li>
         <li class="service-row">
           <span class="service-num">06</span>
           <div>
-            <div class="service-title">Copywriting</div>
-            <p class="service-desc">Penulisan headline, caption, dan naskah promosi yang ringkas, relevan, dan enak dibaca.</p>
+            <div class="service-title" data-i18n="svc6_title">Copywriting</div>
+            <p class="service-desc" data-i18n="svc6_desc">Headlines, captions, and promo scripts that stay concise, relevant, and easy to read.</p>
           </div>
         </li>
       </ul>
@@ -1079,30 +1124,27 @@
 
     <!-- ABOUT & PENGALAMAN — FRAMELESS -->
     <div class="section-header" id="tentang" data-aos="fade-right">
-      <h2>Tentang &amp; Pengalaman</h2>
-      <span class="section-tag">Profil</span>
+      <h2 data-i18n="tentang_h2">About &amp; Experience</h2>
+      <span class="section-tag" data-i18n="tentang_tag">Profile</span>
     </div>
 
     <section aria-labelledby="tentang" data-aos="fade-up">
       <div class="about-grid">
         <div class="about-copy">
-          <p>
-            Saya <strong>Zaidane Firdaus</strong>, perancang grafis dan pengarah kreatif yang senang terlibat penuh di proses produksi—dari mencari ide pertama, membangun identitas visual, memotret, menyunting video, sampai merangkai kalimatnya.
-          </p>
-          <p>
-            Buat saya, visual yang kuat bukan cuma enak dilihat, tapi juga membantu bisnis dan audiens saling mengerti lebih cepat tanpa ribet.
+          <p data-i18n="about_p1">
+            I graduated in Digital Communication from Universitas Mercu Buana with a 3.74 GPA, and creative work has always been where I naturally lock in. Across my experience in branding, layout, photo, video, and copy, I enjoy taking a campaign from rough idea to finished assets that actually make sense together. Now I bring that same hands-on discipline into remote and local teams, delivering clean execution, clear communication, and reliable turnaround.
           </p>
         </div>
 
         <div id="pengalaman">
-          <div class="exp-heading">Perjalanan Profesional</div>
+          <div class="exp-heading" data-i18n="exp_heading">Career Journey</div>
           <ul class="experience-list" role="list">
             <li class="experience-row">
               <div>
                 <div class="experience-role">Head of Creative</div>
                 <div class="experience-company">PT Tanah Sumber Rezeki</div>
               </div>
-              <span class="experience-period">2025 &ndash; Sekarang</span>
+              <span class="experience-period" data-i18n="exp1_period">2025 &ndash; Present</span>
             </li>
             <li class="experience-row">
               <div>
@@ -1126,18 +1168,21 @@
     <!-- KONTAK / CTA -->
     <section id="kontak" data-aos="fade-up">
       <div class="cta-content">
-        <h2>Punya proyek seru atau butuh bantuan visual?</h2>
-        <p>Kirim cerita singkat soal brand, kampanye, atau kolaborasi yang sedang kamu rencanakan. Mari kita obrolin.</p>
-        <a href="mailto:ganti-dengan-email-anda@example.com" class="btn">Kirim Email ke Zaidane</a>
+        <h2 data-i18n="kontak_h2">Open for remote &amp; local roles</h2>
+        <p data-i18n="kontak_p">Share a brief, a role, or a quick intro. I usually reply within a day.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a href="mailto:ganti-dengan-email-anda@example.com" class="btn">Email</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
+        </div>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Jakarta
+        &copy; 2026 Zaidane Firdaus
       </div>
-      <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
-        Kembali ke Atas &uarr;
+      <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Back to top" data-i18n="footer_top">
+        Back to Top &uarr;
       </button>
     </footer>
   </div>
@@ -1553,6 +1598,140 @@
     document.getElementById('backToTopBtn').addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    // EN / ID Language Toggle (default EN, saved in localStorage)
+    const i18n = {
+      en: {
+        page_title: 'Zaidane Firdaus — Graphic Designer & Visual Identity',
+        'hero-greeting': 'CREATIVE &amp; VISUAL DESIGN',
+        'hero-title': 'Building visual identities &amp; brands that <span>earn attention.</span>',
+        'hero-lead': 'Multidisciplinary designer from Jakarta turning raw briefs into cohesive visuals, edits, and copy without bloated agency fluff.',
+        'hero-btn-works': 'Explore Works',
+        'hero-btn-talk': 'Get in Touch',
+        'works-title': 'Selected Works',
+        'works-tag': 'Archive 01 &ndash; 03',
+        'work-meta-moren': 'Brand Identity &amp; Visual System',
+        'work-desc-moren': 'Building the foundational logo, tone, color system, and core assets so the brand stays consistent across touchpoints.',
+        'work-meta-mobizz': 'Product Framing &amp; Multi-Channel Campaign',
+        'work-desc-mobizz': 'Translating product positioning into structured visuals, shoots, edits, and publishing flows built for broader reach.',
+        'work-meta-hobee': 'Content Production &amp; Account Continuity',
+        'work-desc-hobee': 'Running fast ideation, shooting, editing, scheduling, and ongoing account upkeep without losing visual cohesion.',
+        fokus_h2: 'Focus &amp; Disciplines',
+        fokus_tag: 'Creative Services',
+        svc1_title: 'Product &amp; Service Ideation',
+        svc1_desc: 'Shaping product concepts, campaign angles, and brand positioning from day one.',
+        svc2_title: 'Branding &amp; Visual Identity',
+        svc2_desc: 'Designing logos, color palettes, typography, and consistent visual systems across channels.',
+        svc3_title: 'Graphic Design &amp; Layout',
+        svc3_desc: 'Social media content, digital promo assets, pitch decks, and print materials.',
+        svc4_title: 'Photography &amp; Videography',
+        svc4_desc: 'Product and lifestyle shoots ready to be crafted into campaign visuals.',
+        svc5_title: 'Video Editing',
+        svc5_desc: 'Short-form videos, Reels, and promos with sharp pacing and clear storytelling.',
+        svc6_title: 'Copywriting',
+        svc6_desc: 'Headlines, captions, and promo scripts that stay concise, relevant, and easy to read.',
+        tentang_h2: 'About &amp; Experience',
+        tentang_tag: 'Profile',
+        about_p1: 'I graduated in Digital Communication from Universitas Mercu Buana with a 3.74 GPA, and creative work has always been where I naturally lock in. Across my experience in branding, layout, photo, video, and copy, I enjoy taking a campaign from rough idea to finished assets that actually make sense together. Now I bring that same hands-on discipline into remote and local teams, delivering clean execution, clear communication, and reliable turnaround.',
+        exp_heading: 'Career Journey',
+        exp1_period: '2025 &ndash; Present',
+        kontak_h2: 'Open for remote &amp; local roles',
+        kontak_p: 'Share a brief, a role, or a quick intro. I usually reply within a day.',
+        footer_top: 'Back to Top &uarr;',
+        footer_top_aria: 'Back to top'
+      },
+      id: {
+        page_title: 'Zaidane Firdaus — Desainer Grafis & Identitas Visual',
+        'hero-greeting': 'DESAIN VISUAL &amp; KREATIF',
+        'hero-title': 'Membangun identitas visual &amp; brand yang <span>bikin nengok.</span>',
+        'hero-lead': 'Desainer dari Jakarta yang ngubah brief mentah jadi visual, editan, dan copy yang rapi tanpa basa-basi agensi.',
+        'hero-btn-works': 'Lihat Portofolio',
+        'hero-btn-talk': 'Hubungi Saya',
+        'works-title': 'Karya Pilihan',
+        'works-tag': 'Arsip 01 &ndash; 03',
+        'work-meta-moren': 'Identitas Brand &amp; Sistem Visual',
+        'work-desc-moren': 'Menyusun fondasi logo, tone, palet warna, dan aset inti biar identitasnya tetap seragam di tiap titik sentuh.',
+        'work-meta-mobizz': 'Framing Produk &amp; Kampanye Lintas Kanal',
+        'work-desc-mobizz': 'Menerjemahkan posisi produk jadi visual, shoot, editan, dan alur tayang yang rapi untuk jangkauan lebih luas.',
+        'work-meta-hobee': 'Produksi Konten &amp; Kontinuitas Akun',
+        'work-desc-hobee': 'Menjaga ritme ide, ambil gambar, editing, upload, sampai maintenance akun tetap nyambung secara visual.',
+        fokus_h2: 'Fokus &amp; Disiplin',
+        fokus_tag: 'Layanan Kreatif',
+        svc1_title: 'Ideasi Produk &amp; Jasa',
+        svc1_desc: 'Merumuskan konsep produk, sudut pandang kampanye, dan positioning merek dari tahap awal.',
+        svc2_title: 'Branding &amp; Identitas Visual',
+        svc2_desc: 'Merancang logo, palet warna, tipografi, dan aturan visual yang konsisten dipakai lintas kanal.',
+        svc3_title: 'Desain Grafis &amp; Tata Letak',
+        svc3_desc: 'Konten sosial media, materi promosi digital, deck presentasi, hingga kebutuhan cetak.',
+        svc4_title: 'Fotografi &amp; Videografi',
+        svc4_desc: 'Pengambilan visual produk dan lifestyle yang siap langsung diolah untuk kebutuhan kampanye.',
+        svc5_title: 'Penyuntingan Video',
+        svc5_desc: 'Editing video pendek, Reels, dan materi promosi dengan tempo dinamis dan narasi yang jelas.',
+        svc6_title: 'Copywriting',
+        svc6_desc: 'Penulisan headline, caption, dan naskah promosi yang ringkas, relevan, dan enak dibaca.',
+        tentang_h2: 'Tentang &amp; Pengalaman',
+        tentang_tag: 'Profil',
+        about_p1: 'Saya lulusan Digital Communication dari Universitas Mercu Buana dengan IPK 3,74, dan kerja kreatif memang selalu jadi ruang yang paling bikin saya nyambung. Dari pengalaman di branding, layout, foto, video, sampai copy, saya senang bawa kampanye dari ide kasar jadi aset jadi yang saling menguatkan. Sekarang disiplin kerja yang sama saya bawa ke tim remote maupun lokal, dengan eksekusi yang rapi, komunikasi jelas, dan ritme yang bisa diandalkan.',
+        exp_heading: 'Perjalanan Profesional',
+        exp1_period: '2025 &ndash; Sekarang',
+        kontak_h2: 'Terbuka untuk peran remote &amp; lokal',
+        kontak_p: 'Kirim brief, info posisi, atau sapaan singkat. Biasanya dibalas dalam sehari.',
+        footer_top: 'Kembali ke Atas &uarr;',
+        footer_top_aria: 'Kembali ke atas halaman'
+      }
+    };
+
+    const langSwitchBtn = document.getElementById('lang-switch');
+    const langEnLabel = document.getElementById('lang-en');
+    const langIdLabel = document.getElementById('lang-id');
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'id' ? 'id' : 'en';
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const topBtn = document.getElementById('backToTopBtn');
+      if (topBtn && dict.footer_top_aria) {
+        topBtn.setAttribute('aria-label', dict.footer_top_aria);
+      }
+
+      if (langSwitchBtn) {
+        langSwitchBtn.setAttribute('aria-pressed', currentLang === 'id' ? 'true' : 'false');
+      }
+      if (langEnLabel && langIdLabel) {
+        langEnLabel.classList.toggle('active', currentLang === 'en');
+        langIdLabel.classList.toggle('active', currentLang === 'id');
+      }
+
+      try {
+        localStorage.setItem('site_lang', currentLang);
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    if (langSwitchBtn) {
+      langSwitchBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'id' : 'en');
+      });
+    }
+
+    let savedLang = 'en';
+    try {
+      savedLang = localStorage.getItem('site_lang') || 'en';
+    } catch (err) {
+      savedLang = 'en';
+    }
+    applyLanguage(savedLang);
   </script>
 </body>
 </html>
