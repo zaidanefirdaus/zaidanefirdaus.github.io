@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaidane Firdaus, Desainer Grafis dan Identitas Visual</title>
-  
+  <title>Zaidane Firdaus — Desainer Grafis & Identitas Visual</title>
+
   <!-- CDN: GLightbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
   <!-- CDN: AOS CSS -->
@@ -15,11 +15,13 @@
       --bg: #002941;
       --text: #b6dfed;
       --accent: #fd6e6e;
-      --card: rgba(182, 223, 237, 0.05);
-      --border: rgba(182, 223, 237, 0.2);
-      --text-muted: rgba(182, 223, 237, 0.85);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --border: rgba(182, 223, 237, 0.18);
+      --border-strong: rgba(182, 223, 237, 0.35);
+      --text-muted: rgba(182, 223, 237, 0.78);
+      --surface-subtle: rgba(182, 223, 237, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -27,18 +29,19 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 0 20px 80px 20px;
+      padding: 0 24px 64px 24px;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    
-    /* Navigasi */
+
+    /* Navigasi Sticky */
     .nav-bar {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -47,7 +50,7 @@
     }
     .nav-logo {
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.02em;
@@ -58,35 +61,149 @@
       list-style: none;
     }
     .nav-links a {
-      color: var(--text);
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      cursor: pointer;
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
-    .nav-links a:hover, .nav-links a:focus {
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
       color: var(--accent);
+      outline: none;
     }
 
-    .container { max-width: 1200px; margin: 0 auto; }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
 
-    /* Hero Section */
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    /* Fallback Slot Guide */
+    .slot-guide {
+      font-size: 13px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      padding: 20px;
+      border-radius: 8px;
+      background: var(--bg);
+      line-height: 1.45;
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      gap: 4px;
+    }
+
+    /* Hero Section: 2 Kolom (7fr / 5fr) */
     header.hero {
-      padding: 72px 0 56px 0;
+      padding: 72px 0 88px 0;
       display: grid;
       grid-template-columns: 7fr 5fr;
-      gap: 48px;
+      gap: 56px;
       align-items: center;
+      border-bottom: 1px solid var(--border);
     }
     .hero-content {
-      max-width: 680px;
+      max-width: 660px;
     }
+    .hero-greeting {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+    h1 span {
+      color: var(--accent);
+    }
+    p.lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 34px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+    .hero-socials a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease;
+    }
+    .hero-socials a:hover,
+    .hero-socials a:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
     .hero-media {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 16px;
+      max-width: 440px;
+      margin-left: auto;
+      border-radius: 14px;
       overflow: hidden;
       background: var(--bg);
     }
@@ -108,240 +225,117 @@
       position: relative;
       z-index: 2;
     }
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    h1 {
-      font-size: 3.4rem;
-      margin-bottom: 20px;
-      line-height: 1.15;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-    h1 span {
-      color: var(--accent);
-    }
-    p.lead {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      max-width: 720px;
-      line-height: 1.6;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 8px;
-      transition: opacity 0.2s, transform 0.1s;
-      cursor: pointer;
-      border: none;
-      font-size: 1rem;
-      text-align: center;
-    }
-    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      background: var(--card);
-      border-color: var(--text);
-    }
-
-    /* Penanda Bagian Editorial dengan scroll-margin-top */
+    /* Section Header Editorial */
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid var(--border);
       padding-bottom: 16px;
-      margin: 80px 0 32px 0;
+      margin: 96px 0 40px 0;
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
       gap: 12px;
       scroll-margin-top: 96px;
     }
     .section-header h2 {
-      font-size: 2rem;
+      font-size: clamp(1.75rem, 2.8vw, 2.25rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .section-header .section-tag {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Disiplin & Kemampuan */
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      list-style: none;
-    }
-    .skill-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: default;
-    }
-
-    /* Pengalaman Kerja / Perjalanan Profesional */
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .experience-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .experience-role {
-      font-size: 1.2rem;
-      font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--text);
-      margin-bottom: 6px;
     }
-    .experience-company {
-      font-size: 1rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .experience-period {
-      font-size: 13px;
+    .section-tag {
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--accent);
       font-weight: 700;
-      background: rgba(253, 110, 110, 0.1);
-      padding: 6px 12px;
-      border-radius: 6px;
     }
 
-    /* Grid Karya dengan Ritme Editorial */
-    .editorial-grid {
+    /* Work / Koleksi Karya — Kotak Tegas, Kompak, Tanpa Card Berlapis */
+    .work-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
     }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+    .work-item {
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+      gap: 18px;
     }
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--accent);
-    }
-
-    /* Pembagian Kolom Editorial */
-    .col-span-12 { grid-column: span 12; }
-    .col-span-8 { grid-column: span 8; }
-    .col-span-6 { grid-column: span 6; }
-    .col-span-4 { grid-column: span 4; }
-
-    @media (max-width: 900px) {
-      header.hero {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 48px 0 40px 0;
-      }
-      .hero-media {
-        max-width: 420px;
-        margin: 0 auto;
-      }
-      .col-span-12, .col-span-8, .col-span-6, .col-span-4 { grid-column: span 12; }
-      h1 { font-size: 2.6rem; }
-    }
-
-    /* Tempat Gambar dengan Rasio Spesifik */
-    .img-slot {
+    .work-thumb {
       width: 100%;
-      background: rgba(182, 223, 237, 0.08);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      cursor: zoom-in;
-      text-decoration: none;
-      color: inherit;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
       overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .ratio-wide { aspect-ratio: 16 / 9; }
-    .ratio-editorial { aspect-ratio: 4 / 3; }
-    .ratio-poster { aspect-ratio: 3 / 4; }
-    .ratio-1-1 { aspect-ratio: 1 / 1; }
-
-    .img-slot img {
+    .work-thumb:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .work-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.45s ease;
     }
-    .project-card:hover .img-slot img {
-      transform: scale(1.05);
+    .work-thumb:hover img {
+      transform: scale(1.03);
     }
-
-    .slot-guide {
+    .work-meta {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .work-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .work-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .work-title-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .work-title-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .work-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .work-scope {
       font-size: 13px;
       color: var(--text-muted);
-      border: 1px dashed var(--border);
-      padding: 24px;
-      border-radius: 6px;
-      background: var(--bg);
-      line-height: 1.4;
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
+      opacity: 0.8;
     }
 
-    /* Slider Styles */
+    /* Slider Moren (1:1, object-fit: contain, latar #002941) */
     .slider-wrapper {
       position: relative;
       width: 100%;
@@ -362,11 +356,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      background: var(--bg);
     }
     .slide img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+    }
+    .slider-wrapper:hover .slide img {
+      transform: none;
     }
     .slider-nav {
       position: absolute;
@@ -380,262 +378,173 @@
       z-index: 10;
     }
     .slider-btn {
-      background: rgba(0, 41, 65, 0.6);
+      background: rgba(0, 41, 65, 0.78);
       color: var(--text);
-      border: none;
-      width: 32px;
-      height: 32px;
+      border: 1px solid var(--border-strong);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: auto;
-      transition: background 0.2s;
+      font-size: 14px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .slider-btn:hover { background: var(--accent); color: var(--bg); }
+    .slider-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
     .slider-dots {
       position: absolute;
-      bottom: 15px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 8px;
+      gap: 7px;
       z-index: 10;
     }
     .dot {
-      width: 8px;
-      height: 8px;
-      background: rgba(182, 223, 237, 0.4);
+      width: 7px;
+      height: 7px;
+      background: rgba(182, 223, 237, 0.35);
       border-radius: 50%;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
-    .dot.active { background: var(--accent); }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
 
-    /* Custom Split Modal Styles */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 41, 65, 0.95);
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-container {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 1100px;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
+    /* Services (Fokus & Disiplin) — FRAMELESS */
+    .services-list {
+      list-style: none;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 64px;
     }
-    @media (max-width: 850px) {
-      .modal-container { grid-template-columns: 1fr; }
-    }
-    .modal-close {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      background: rgba(182, 223, 237, 0.1);
-      color: var(--text);
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .modal-left {
-      padding: 32px;
-      border-right: 1px solid var(--border);
+    .service-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 36px 1fr;
       gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
     }
-    @media (max-width: 850px) {
-      .modal-left { border-right: none; border-bottom: 1px solid var(--border); padding: 24px; }
-    }
-    .modal-img-box {
-      aspect-ratio: 1 / 1;
-      background: var(--card);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-    .modal-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .modal-right {
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    @media (max-width: 850px) {
-      .modal-right { padding: 32px; }
-    }
-    .reels-cover {
-      display: block;
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 24px;
-      position: relative;
-      aspect-ratio: 9 / 16;
-      max-width: 300px;
-      margin-left: auto;
-      margin-right: auto;
-      background: var(--card);
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-    }
-    .reels-cover:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-    .reels-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .reels-badge {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-      background: var(--accent);
-      color: var(--bg);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-    .play-icon {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60px;
-      height: 60px;
-      background: rgba(253, 110, 110, 0.9);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bg);
-      font-size: 24px;
-      padding-left: 3px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .reels-cover:hover .play-icon,
-    .reels-cover:focus-visible .play-icon {
-      transform: translate(-50%, -50%) scale(1.1);
-      background: var(--accent);
-    }
-    .modal-right h3 { font-size: 1.8rem; margin-bottom: 12px; font-weight: 800; }
-    .modal-right p { color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
-
-    .card-body {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-    .card-meta {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .service-num {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    .service-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -0.015em;
+    }
+    .service-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* About & Pengalaman — FRAMELESS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .about-copy p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+    .about-copy p strong {
+      color: var(--text);
       font-weight: 700;
     }
-    .card-title {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .card-title-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font: inherit;
-      color: inherit;
-      text-align: left;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-    .card-title-btn:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .card-title-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-    .card-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-    .card-spec {
+    .exp-heading {
       font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Blok Ajakan Diskusi / CTA dengan scroll-margin-top */
-    #kontak {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
       scroll-margin-top: 96px;
     }
-    .cta-banner {
-      background: rgba(182, 223, 237, 0.03);
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 64px 48px;
-      text-align: center;
-      margin-top: 100px;
+    .experience-list {
+      list-style: none;
     }
-    .cta-banner h2 {
-      font-size: 2.5rem;
-      margin-bottom: 16px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+    .experience-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-    .cta-banner p {
+    .experience-row:first-child {
+      border-top: 1px solid var(--border);
+    }
+    .experience-role {
       font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+    .experience-company {
+      font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 32px auto;
+    }
+    .experience-period {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Kontak / CTA — Frameless Editorial */
+    #kontak {
+      margin-top: 112px;
+      padding: 72px 0 40px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 96px;
+    }
+    .cta-content {
+      max-width: 680px;
+    }
+    .cta-content h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .cta-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.65;
     }
 
     /* Footer */
     footer {
-      margin-top: 80px;
+      margin-top: 48px;
       border-top: 1px solid var(--border);
-      padding-top: 32px;
+      padding-top: 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -653,10 +562,9 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
     .back-to-top:hover {
-      background: var(--card);
       border-color: var(--accent);
       color: var(--accent);
     }
@@ -665,7 +573,157 @@
       outline-offset: 2px;
     }
 
-    /* GLightbox Overrides for Brand Consistency */
+    /* Custom Split Gallery Modal (Moren) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 41, 65, 0.94);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-container {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modal-left {
+      padding: 28px;
+      border-right: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .modal-img-box {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: block;
+      text-decoration: none;
+    }
+    .modal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-right {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .reels-cover {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-width: 240px;
+      margin-left: auto;
+      margin-right: auto;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .reels-cover:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .reels-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .reels-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: rgba(253, 110, 110, 0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-size: 22px;
+      padding-left: 3px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .reels-cover:hover .play-icon,
+    .reels-cover:focus-visible .play-icon {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--accent);
+    }
+    .modal-right h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .modal-right p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* GLightbox Brand Overrides */
     .goverlay { background: rgba(0, 41, 65, 0.95) !important; }
     .gslide-title { color: var(--accent) !important; }
     .gslide-desc { color: var(--text) !important; }
@@ -674,6 +732,57 @@
       color: var(--text) !important;
       border-top: 1px solid var(--border);
     }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .services-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      header.hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 48px 0 64px 0;
+      }
+      .hero-media {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+    }
+    @media (max-width: 820px) {
+      .modal-container {
+        grid-template-columns: 1fr;
+      }
+      .modal-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+      }
+      .modal-right {
+        padding: 28px;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 18px;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .section-header {
+        margin-top: 72px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -681,120 +790,53 @@
   <nav class="nav-bar" aria-label="Navigasi Utama">
     <a href="#" class="nav-logo">Zaidane Firdaus</a>
     <ul class="nav-links">
+      <li><a href="#karya">Karya</a></li>
       <li><a href="#fokus">Disiplin</a></li>
-      <li><a href="#pengalaman">Pengalaman</a></li>
-      <li><a href="#karya">Koleksi Karya</a></li>
+      <li><a href="#tentang">Tentang</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
   </nav>
 
   <div class="container">
+    <!-- HERO: 7fr teks kiri, 5fr foto kanan -->
     <header class="hero" data-aos="fade-up">
       <div class="hero-content">
-        <span class="badge">Perancang Grafis dan Identitas Visual</span>
-        <h1>Membangun identitas visual, tata letak, dan narasi merek dengan <span>karakter tegas</span>.</h1>
+        <span class="hero-greeting">Halo, saya Zaidane</span>
+        <h1>Merancang identitas visual & cerita merek yang <span>nggak basa-basi</span>.</h1>
         <p class="lead">
-          Arsip proyek dan studi kasus oleh Zaidane Firdaus. Berfokus pada perancangan identitas merek, sistem visual, fotografi, dan penyuntingan video yang mengutamakan fungsi serta kejelasan.
+          Desainer grafis dan pengarah kreatif di Jakarta. Suka ngolah ide dari nol—mulai dari branding, tata letak, foto, video, sampai copy—biar pesan brand langsung kena sasaran.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="#karya">Lihat Koleksi Karya</a>
-          <a class="btn btn-secondary" href="#kontak">Mulai Diskusi</a>
+          <a class="btn" href="#karya">Lihat Karya</a>
+          <a class="btn btn-secondary" href="#kontak">Ajak Ngobrol</a>
+        </div>
+        <div class="hero-socials" aria-label="Tautan Sosial dan Kontak Langsung">
+          <a href="mailto:ganti-dengan-email-anda@example.com">Email</a>
+          <a href="https://www.instagram.com/suadrifenadiaz/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer">Reels Pilihan &#8599;</a>
         </div>
       </div>
       <div class="hero-media">
         <img src="zaidane-hero.jpeg" alt="Potret Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="slot-guide">
-          <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-          Foto Hero (3:4) &mdash; Letakkan file gambar asli di `zaidane-hero.jpeg`
+          <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+          <span>Foto Hero (3:4) &mdash; Letakkan file di <code>zaidane-hero.jpeg</code></span>
         </div>
       </div>
     </header>
 
-    <!-- Fokus & Disiplin -->
-    <div class="section-header" id="fokus" data-aos="fade-right">
-      <h2>Fokus dan Disiplin Kreatif</h2>
-      <span class="section-tag">Spesialisasi</span>
-    </div>
-
-    <section aria-labelledby="fokus" data-aos="fade-up">
-      <ul class="skills-list" role="list">
-        <li class="skill-item">Ideasi Produk & Jasa</li>
-        <li class="skill-item">Branding & Identitas Visual</li>
-        <li class="skill-item">Desain Grafis & Tata Letak</li>
-        <li class="skill-item">Fotografi & Videografi</li>
-        <li class="skill-item">Penyuntingan Video</li>
-        <li class="skill-item">Copywriting</li>
-      </ul>
-    </section>
-
-    <!-- Pengalaman Kerja -->
-    <div class="section-header" id="pengalaman" data-aos="fade-right">
-      <h2>Perjalanan Profesional</h2>
-      <span class="section-tag">Riwayat Kerja</span>
-    </div>
-
-    <section aria-labelledby="pengalaman" data-aos="fade-up">
-      <div class="experience-list">
-        <div class="experience-card">
-          <div>
-            <div class="experience-role">Head of Creative</div>
-            <div class="experience-company">PT Tanah Sumber Rezeki</div>
-          </div>
-          <span class="experience-period">2025 – Sekarang</span>
-        </div>
-        <div class="experience-card">
-          <div>
-            <div class="experience-role">Creative Staff</div>
-            <div class="experience-company">PT Super Blok Terbang</div>
-          </div>
-          <span class="experience-period">2022 – 2025</span>
-        </div>
-        <div class="experience-card">
-          <div>
-            <div class="experience-role">Digital Marketing (Part-time)</div>
-            <div class="experience-company">AJ Koffie and Roastery</div>
-          </div>
-          <span class="experience-period">2022</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Koleksi Karya -->
+    <!-- WORK / KOLEKSI KARYA -->
     <div class="section-header" id="karya" data-aos="fade-right">
-      <h2>Koleksi Karya Pilihan</h2>
-      <span class="section-tag">Arsip Proyek</span>
+      <h2>Karya Pilihan</h2>
+      <span class="section-tag">Arsip 01 &ndash; 03</span>
     </div>
 
     <section aria-labelledby="karya">
-      <div class="editorial-grid">
-        
-        <!-- Studi Kasus Utama (01): Mobizz Indonesia -->
-        <article class="project-card col-span-12" data-aos="fade-up">
-          <div class="img-slot ratio-wide glightbox" data-glightbox="title: 01. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital. Mengatasi tantangan kejelasan informasi layanan transportasi urban melalui struktur visual yang terarah.">
-            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="slot-guide">
-              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Mobizz Indonesia (16:9) &mdash; Letakkan file gambar asli di `assets/mobizz-01.jpg`
-            </div>
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">01 &middot; Sistem Visual Mobilitas &middot; 2025</div>
-              <h3 class="card-title">Mobizz Indonesia</h3>
-              <p class="card-desc">
-                Perancangan sistem visual mobilitas dan materi promosi digital. Studi kasus ini meneliti penyelesaian masalah kejelasan informasi layanan transportasi urban melalui struktur tipografi dan hierarki tata letak yang konsisten.
-              </p>
-            </div>
-            <div class="card-spec">
-              <span>Peran: Perancang Identitas & Visual</span>
-              <span>Output: Panduan Merek & Aset Promosi</span>
-            </div>
-          </div>
-        </article>
+      <div class="work-grid">
 
-        <!-- Proyek 02: Moren Indonesia (Slider 1:1) -->
-        <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="img-slot ratio-1-1 moren-slider-container" id="open-moren-modal">
+        <!-- Proyek 01: Moren Indonesia (Auto-Slider 1:1 + Split Modal) -->
+        <article class="work-item" data-aos="fade-up">
+          <div class="work-thumb" id="open-moren-modal" role="button" tabindex="0" aria-label="Buka galeri Moren Indonesia">
             <div class="slider-wrapper" id="moren-slider">
               <div class="slider-track">
                 <div class="slide"><img src="assets/moren-01.png" alt="Moren Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
@@ -803,8 +845,8 @@
                 <div class="slide"><img src="assets/moren-04.png" alt="Moren Slide 4" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
               </div>
               <div class="slider-nav">
-                <button class="slider-btn prev" aria-label="Slide sebelumnya">&lt;</button>
-                <button class="slider-btn next" aria-label="Slide berikutnya">&gt;</button>
+                <button class="slider-btn prev" type="button" aria-label="Slide sebelumnya">&lt;</button>
+                <button class="slider-btn next" type="button" aria-label="Slide berikutnya">&gt;</button>
               </div>
               <div class="slider-dots">
                 <span class="dot active" data-index="0"></span>
@@ -814,64 +856,174 @@
               </div>
             </div>
             <div class="slot-guide" id="moren-fallback">
-              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Moren Indonesia (1:1) &mdash; Gunakan file `assets/moren-01.png` sampai `04.png`
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Moren Indonesia (1:1) &mdash; <code>assets/moren-01.png</code> s.d. <code>04.png</code></span>
             </div>
           </div>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">02 &middot; Brand, Campaign & Product &middot; 2025–Sekarang</div>
-              <h3 class="card-title"><button type="button" class="card-title-btn" id="open-moren-modal-title">Moren Indonesia</button></h3>
-              <p class="card-desc">
-                Bisnis rental mobil listrik dengan sistem kemitraan. Memungkinkan mitra mengelola unit tanpa hambatan perizinan dan operasional berat. Meliputi riset ide, identitas visual, fotografi, hingga narasi digital.
-              </p>
+          <div>
+            <div class="work-meta">01 &middot; Brand &amp; Campaign &middot; 2025&ndash;Sekarang</div>
+            <h3 class="work-title">
+              <button type="button" class="work-title-btn" id="open-moren-modal-title">Moren Indonesia</button>
+            </h3>
+            <p class="work-desc">
+              Program rental mobil listrik sistem kemitraan. Menggarap identitas visual, materi kampanye, foto, video, hingga copywriting digital.
+            </p>
+            <div class="work-scope">Logo &middot; Fotografi &middot; Reels &middot; Copywriting</div>
+          </div>
+        </article>
+
+        <!-- Proyek 02: Mobizz Indonesia -->
+        <article class="work-item" data-aos="fade-up" data-aos-delay="80">
+          <div class="work-thumb glightbox" data-glightbox="title: 02. Mobizz Indonesia; description: Perancangan sistem visual mobilitas dan materi promosi digital.">
+            <img src="assets/mobizz-01.jpg" alt="Materi visual Mobizz Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Mobizz Indonesia (1:1) &mdash; <code>assets/mobizz-01.jpg</code></span>
             </div>
-            <div class="card-spec">
-              <span>Cakupan: Logo, Fotografi, Copywriting</span>
-              <span>Medium: Kampanye Merek & Digital</span>
-            </div>
+          </div>
+          <div>
+            <div class="work-meta">02 &middot; Sistem Visual &middot; 2025</div>
+            <h3 class="work-title">Mobizz Indonesia</h3>
+            <p class="work-desc">
+              Sistem visual mobilitas dan materi promosi digital yang menonjolkan kejelasan informasi lewat tipografi dan ritme tata letak.
+            </p>
+            <div class="work-scope">Identitas Visual &middot; Aset Promosi</div>
           </div>
         </article>
 
         <!-- Proyek 03: Hobee Indonesia -->
-        <article class="project-card col-span-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="img-slot ratio-1-1 glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan pendekatan tata letak terstruktur.">
+        <article class="work-item" data-aos="fade-up" data-aos-delay="160">
+          <div class="work-thumb glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan tata letak terstruktur.">
             <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
-              <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-              Hobee Indonesia (1:1) &mdash; Letakkan file gambar asli di `assets/hobee-01.jpg`
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Hobee Indonesia (1:1) &mdash; <code>assets/hobee-01.jpg</code></span>
             </div>
           </div>
-          <div class="card-body">
-            <div>
-              <div class="card-meta">03 &middot; Brand & Visual Showcase &middot; 2025</div>
-              <h3 class="card-title">Hobee Indonesia</h3>
-              <p class="card-desc">
-                Eksplorasi identitas hobi melalui tata letak terstruktur. Fokus pada ritme grid dan kejelasan informasi untuk memperkuat karakter jenama secara visual.
-              </p>
-            </div>
-            <div class="card-spec">
-              <span>Cakupan: Identitas Visual, Layout</span>
-              <span>Medium: Cetak & Pameran</span>
-            </div>
+          <div>
+            <div class="work-meta">03 &middot; Brand Showcase &middot; 2025</div>
+            <h3 class="work-title">Hobee Indonesia</h3>
+            <p class="work-desc">
+              Eksplorasi identitas hobi melalui grid rapi dan hierarki visual tegas untuk memperkuat karakter merek di media cetak maupun pameran.
+            </p>
+            <div class="work-scope">Identitas Visual &middot; Tata Letak</div>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- Bagian Ajakan Kolaborasi -->
-    <section id="kontak" data-aos="zoom-in">
-      <div class="cta-banner">
-        <h2>Punya ide proyek atau kebutuhan identitas visual?</h2>
-        <p>Mari diskusikan perancangan jenama, publikasi, fotografi, atau arahan kreatif untuk karya berikutnya.</p>
+    <!-- SERVICES (FOKUS & DISIPLIN) — FRAMELESS -->
+    <div class="section-header" id="fokus" data-aos="fade-right">
+      <h2>Fokus &amp; Disiplin</h2>
+      <span class="section-tag">Layanan Kreatif</span>
+    </div>
+
+    <section aria-labelledby="fokus" data-aos="fade-up">
+      <ul class="services-list" role="list">
+        <li class="service-row">
+          <span class="service-num">01</span>
+          <div>
+            <div class="service-title">Ideasi Produk &amp; Jasa</div>
+            <p class="service-desc">Merumuskan konsep produk, sudut pandang kampanye, dan positioning merek dari tahap awal.</p>
+          </div>
+        </li>
+        <li class="service-row">
+          <span class="service-num">02</span>
+          <div>
+            <div class="service-title">Branding &amp; Identitas Visual</div>
+            <p class="service-desc">Merancang logo, palet warna, tipografi, dan aturan visual yang konsisten dipakai lintas kanal.</p>
+          </div>
+        </li>
+        <li class="service-row">
+          <span class="service-num">03</span>
+          <div>
+            <div class="service-title">Desain Grafis &amp; Tata Letak</div>
+            <p class="service-desc">Konten sosial media, materi promosi digital, deck presentasi, hingga kebutuhan cetak.</p>
+          </div>
+        </li>
+        <li class="service-row">
+          <span class="service-num">04</span>
+          <div>
+            <div class="service-title">Fotografi &amp; Videografi</div>
+            <p class="service-desc">Pengambilan visual produk dan lifestyle yang siap langsung diolah untuk kebutuhan kampanye.</p>
+          </div>
+        </li>
+        <li class="service-row">
+          <span class="service-num">05</span>
+          <div>
+            <div class="service-title">Penyuntingan Video</div>
+            <p class="service-desc">Editing video pendek, Reels, dan materi promosi dengan tempo dinamis dan narasi yang jelas.</p>
+          </div>
+        </li>
+        <li class="service-row">
+          <span class="service-num">06</span>
+          <div>
+            <div class="service-title">Copywriting</div>
+            <p class="service-desc">Penulisan headline, caption, dan naskah promosi yang ringkas, relevan, dan enak dibaca.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ABOUT & PENGALAMAN — FRAMELESS -->
+    <div class="section-header" id="tentang" data-aos="fade-right">
+      <h2>Tentang &amp; Pengalaman</h2>
+      <span class="section-tag">Profil</span>
+    </div>
+
+    <section aria-labelledby="tentang" data-aos="fade-up">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            Saya <strong>Zaidane Firdaus</strong>, perancang grafis dan pengarah kreatif yang senang terlibat penuh di proses produksi—dari mencari ide pertama, membangun identitas visual, memotret, menyunting video, sampai merangkai kalimatnya.
+          </p>
+          <p>
+            Buat saya, visual yang kuat bukan cuma enak dilihat, tapi juga membantu bisnis dan audiens saling mengerti lebih cepat tanpa ribet.
+          </p>
+        </div>
+
+        <div id="pengalaman">
+          <div class="exp-heading">Perjalanan Profesional</div>
+          <ul class="experience-list" role="list">
+            <li class="experience-row">
+              <div>
+                <div class="experience-role">Head of Creative</div>
+                <div class="experience-company">PT Tanah Sumber Rezeki</div>
+              </div>
+              <span class="experience-period">2025 &ndash; Sekarang</span>
+            </li>
+            <li class="experience-row">
+              <div>
+                <div class="experience-role">Creative Staff</div>
+                <div class="experience-company">PT Super Blok Terbang</div>
+              </div>
+              <span class="experience-period">2022 &ndash; 2025</span>
+            </li>
+            <li class="experience-row">
+              <div>
+                <div class="experience-role">Digital Marketing (Part-time)</div>
+                <div class="experience-company">AJ Koffie and Roastery</div>
+              </div>
+              <span class="experience-period">2022</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK / CTA -->
+    <section id="kontak" data-aos="fade-up">
+      <div class="cta-content">
+        <h2>Punya proyek seru atau butuh bantuan visual?</h2>
+        <p>Kirim cerita singkat soal brand, kampanye, atau kolaborasi yang sedang kamu rencanakan. Mari kita obrolin.</p>
         <a href="mailto:ganti-dengan-email-anda@example.com" class="btn">Kirim Email ke Zaidane</a>
       </div>
     </section>
 
     <footer>
       <div>
-        &copy; 2026 Zaidane Firdaus &middot; Desainer Grafis dan Perancang Visual
+        &copy; 2026 Zaidane Firdaus &middot; Jakarta
       </div>
       <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Kembali ke atas halaman">
         Kembali ke Atas &uarr;
@@ -879,31 +1031,55 @@
     </footer>
   </div>
 
-  <!-- Custom Split Modal for Moren -->
-  <div class="modal-overlay" id="moren-modal">
+  <!-- Custom Split Gallery Modal for Moren -->
+  <div class="modal-overlay" id="moren-modal" role="dialog" aria-modal="true" aria-labelledby="moren-modal-title">
     <div class="modal-container">
-      <button class="modal-close" id="close-moren-modal" aria-label="Tutup modal">&times;</button>
-      
+      <button class="modal-close" id="close-moren-modal" type="button" aria-label="Tutup modal">&times;</button>
+
       <div class="modal-left">
-        <div class="modal-img-box glightbox-modal" href="assets/moren-01.png"><img src="assets/moren-01.png" alt="Moren 01" onerror="this.parentElement.style.display='none';"></div>
-        <div class="modal-img-box glightbox-modal" href="assets/moren-02.png"><img src="assets/moren-02.png" alt="Moren 02" onerror="this.parentElement.style.display='none';"></div>
-        <div class="modal-img-box glightbox-modal" href="assets/moren-03.png"><img src="assets/moren-03.png" alt="Moren 03" onerror="this.parentElement.style.display='none';"></div>
-        <div class="modal-img-box glightbox-modal" href="assets/moren-04.png"><img src="assets/moren-04.png" alt="Moren 04" onerror="this.parentElement.style.display='none';"></div>
+        <a class="modal-img-box glightbox-modal" href="assets/moren-01.png">
+          <img src="assets/moren-01.png" alt="Moren Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="slot-guide">
+            <strong>[ Gambar Belum Ada ]</strong>
+            <span><code>assets/moren-01.png</code></span>
+          </div>
+        </a>
+        <a class="modal-img-box glightbox-modal" href="assets/moren-02.png">
+          <img src="assets/moren-02.png" alt="Moren Indonesia 02" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="slot-guide">
+            <strong>[ Gambar Belum Ada ]</strong>
+            <span><code>assets/moren-02.png</code></span>
+          </div>
+        </a>
+        <a class="modal-img-box glightbox-modal" href="assets/moren-03.png">
+          <img src="assets/moren-03.png" alt="Moren Indonesia 03" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="slot-guide">
+            <strong>[ Gambar Belum Ada ]</strong>
+            <span><code>assets/moren-03.png</code></span>
+          </div>
+        </a>
+        <a class="modal-img-box glightbox-modal" href="assets/moren-04.png">
+          <img src="assets/moren-04.png" alt="Moren Indonesia 04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="slot-guide">
+            <strong>[ Gambar Belum Ada ]</strong>
+            <span><code>assets/moren-04.png</code></span>
+          </div>
+        </a>
       </div>
-      
+
       <div class="modal-right">
         <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="reels-cover-link" aria-label="Tonton Reels Moren Indonesia di Instagram">
-          <img src="assets/coverreelmoren-01.png" alt="Moren Reels Cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="assets/coverreelmoren-01.png" alt="Cover Reels Moren Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="slot-guide">
-            <strong>[ Arsip Gambar Belum Tersedia ]</strong><br>
-            Reels Cover (9:16) &mdash; Letakkan file di `assets/coverreelmoren-01.png`
+            <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+            <span>Reels Cover (9:16) &mdash; <code>assets/coverreelmoren-01.png</code></span>
           </div>
           <span class="reels-badge">IG Reels</span>
-          <div class="play-icon" aria-hidden="true">▶</div>
+          <div class="play-icon" aria-hidden="true">&#9654;</div>
         </a>
-        <h3>Moren Indonesia</h3>
-        <p>Lihat bagaimana kami mengemas narasi mobilitas listrik melalui konten visual yang dinamis di Instagram.</p>
-        <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="btn" id="reels-btn" style="background:var(--accent); color:var(--bg); width:100%;">Buka Reels ↗</a>
+        <h3 id="moren-modal-title">Moren Indonesia</h3>
+        <p>Lihat bagaimana narasi mobilitas listrik dikemas lewat konten visual yang dinamis di Instagram Reels.</p>
+        <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="btn" id="reels-btn" style="width:100%;">Buka Reels &#8599;</a>
       </div>
     </div>
   </div>
@@ -916,21 +1092,20 @@
   <script>
     // Inisialisasi AOS
     AOS.init({
-      duration: 800,
+      duration: 750,
       once: true,
       easing: 'ease-out-quad'
     });
 
     // Inisialisasi GLightbox Umum
-    const lightbox = GLightbox({
+    GLightbox({
       selector: '.glightbox',
       touchNavigation: true,
-      loop: true,
-      autoplayVideos: true
+      loop: true
     });
 
-    // Inisialisasi GLightbox untuk foto di dalam modal
-    const modalLightbox = GLightbox({
+    // Inisialisasi GLightbox untuk foto 2x2 di dalam modal
+    GLightbox({
       selector: '.glightbox-modal',
       touchNavigation: true,
       loop: true
@@ -949,18 +1124,30 @@
       document.body.style.overflow = 'hidden';
     }
 
-    openModalBtn.addEventListener('click', openMorenModal);
-    openModalTitleBtn.addEventListener('click', openMorenModal);
-
-    closeModalBtn.addEventListener('click', () => {
+    function closeMorenModal() {
       morenModal.style.display = 'none';
       document.body.style.overflow = 'auto';
+    }
+
+    openModalBtn.addEventListener('click', openMorenModal);
+    openModalBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMorenModal();
+      }
     });
+    openModalTitleBtn.addEventListener('click', openMorenModal);
+    closeModalBtn.addEventListener('click', closeMorenModal);
 
     morenModal.addEventListener('click', (e) => {
       if (e.target === morenModal) {
-        morenModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        closeMorenModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && morenModal.style.display === 'flex') {
+        closeMorenModal();
       }
     });
 
@@ -1045,8 +1232,7 @@
     }
 
     // Tombol Kembali ke Atas
-    const backToTopBtn = document.getElementById('backToTopBtn');
-    backToTopBtn.addEventListener('click', () => {
+    document.getElementById('backToTopBtn').addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
