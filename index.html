@@ -345,12 +345,12 @@
     }
     .slider-track {
       display: flex;
-      width: 400%;
+      width: 500%;
       height: 100%;
       transition: transform 0.5s ease-in-out;
     }
     .slide {
-      width: 25%;
+      width: 20%;
       height: 100%;
       flex-shrink: 0;
       display: flex;
@@ -912,6 +912,7 @@
           <div class="work-thumb" id="open-moren-modal" role="button" tabindex="0" aria-label="Buka galeri Moren Indonesia">
             <div class="slider-wrapper" id="moren-slider">
               <div class="slider-track">
+                <div class="slide"><img src="assets/moren-logo.png" alt="Moren Logo" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
                 <div class="slide"><img src="assets/moren-01.png" alt="Moren Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
                 <div class="slide"><img src="assets/moren-02.png" alt="Moren Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
                 <div class="slide"><img src="assets/moren-03.png" alt="Moren Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden();"></div>
@@ -926,11 +927,12 @@
                 <span class="dot" data-index="1"></span>
                 <span class="dot" data-index="2"></span>
                 <span class="dot" data-index="3"></span>
+                <span class="dot" data-index="4"></span>
               </div>
             </div>
             <div class="slot-guide" id="moren-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-              <span>Moren Indonesia (1:1) &mdash; <code>assets/moren-01.png</code> s.d. <code>04.png</code></span>
+              <span>Moren Indonesia (1:1) &mdash; <code>assets/moren-logo.png</code>, <code>assets/moren-01.png</code> s.d. <code>04.png</code></span>
             </div>
           </div>
           <div>
@@ -948,6 +950,7 @@
           <div class="work-thumb" id="open-mobizz-modal" role="button" tabindex="0" aria-label="Buka galeri Mobizz Indonesia">
             <div class="slider-wrapper" id="mobizz-slider">
               <div class="slider-track">
+                <div class="slide"><img src="assets/mobizz-logo.png" alt="Mobizz Logo" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
                 <div class="slide"><img src="assets/mobizz-01.jpg" alt="Mobizz Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
                 <div class="slide"><img src="assets/mobizz-02.jpg" alt="Mobizz Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
                 <div class="slide"><img src="assets/mobizz-03.jpg" alt="Mobizz Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('mobizz-slider', 'mobizz-fallback');"></div>
@@ -962,11 +965,12 @@
                 <span class="dot" data-index="1"></span>
                 <span class="dot" data-index="2"></span>
                 <span class="dot" data-index="3"></span>
+                <span class="dot" data-index="4"></span>
               </div>
             </div>
             <div class="slot-guide" id="mobizz-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-              <span>Mobizz Indonesia (1:1) &mdash; <code>assets/mobizz-01.jpg</code> s.d. <code>04.jpg</code></span>
+              <span>Mobizz Indonesia (1:1) &mdash; <code>assets/mobizz-logo.png</code>, <code>assets/mobizz-01.jpg</code> s.d. <code>04.jpg</code></span>
             </div>
           </div>
           <div>
@@ -984,6 +988,7 @@
           <div class="work-thumb" id="open-hobee-modal" role="button" tabindex="0" aria-label="Buka galeri Hobee Indonesia">
             <div class="slider-wrapper" id="hobee-slider">
               <div class="slider-track">
+                <div class="slide"><img src="assets/hobee-logo.png" alt="Hobee Logo" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
                 <div class="slide"><img src="assets/hobee-01.jpg" alt="Hobee Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
                 <div class="slide"><img src="assets/hobee-02.jpg" alt="Hobee Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
                 <div class="slide"><img src="assets/hobee-03.jpg" alt="Hobee Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
@@ -998,11 +1003,12 @@
                 <span class="dot" data-index="1"></span>
                 <span class="dot" data-index="2"></span>
                 <span class="dot" data-index="3"></span>
+                <span class="dot" data-index="4"></span>
               </div>
             </div>
             <div class="slot-guide" id="hobee-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-              <span>Hobee Indonesia (1:1) &mdash; <code>assets/hobee-01.jpg</code> s.d. <code>04.jpg</code></span>
+              <span>Hobee Indonesia (1:1) &mdash; <code>assets/hobee-logo.png</code>, <code>assets/hobee-01.jpg</code> s.d. <code>04.jpg</code></span>
             </div>
           </div>
           <div>
@@ -1160,6 +1166,13 @@
 
       <div class="modal-split">
         <div class="modal-left">
+          <a class="modal-img-box glightbox-modal" href="assets/moren-logo.png">
+            <img src="assets/moren-logo.png" alt="Moren Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/moren-logo.png</code></span>
+            </div>
+          </a>
           <a class="modal-img-box glightbox-modal" href="assets/moren-01.png">
             <img src="assets/moren-01.png" alt="Moren Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
@@ -1226,6 +1239,13 @@
 
       <div class="modal-split">
         <div class="modal-left">
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-logo.png">
+            <img src="assets/mobizz-logo.png" alt="Mobizz Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/mobizz-logo.png</code></span>
+            </div>
+          </a>
           <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-01.jpg">
             <img src="assets/mobizz-01.jpg" alt="Mobizz Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
@@ -1292,6 +1312,13 @@
 
       <div class="modal-split">
         <div class="modal-left">
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-logo.png">
+            <img src="assets/hobee-logo.png" alt="Hobee Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/hobee-logo.png</code></span>
+            </div>
+          </a>
           <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-01.jpg">
             <img src="assets/hobee-01.jpg" alt="Hobee Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
@@ -1461,41 +1488,42 @@
       const nextBtn = wrapper.querySelector('.slider-btn.next');
       const total = slides.length;
       let currentSlide = 0;
-      let intervalId;
+      let timeoutId;
 
       function update() {
-        track.style.transform = `translateX(-${currentSlide * 25}%)`;
+        track.style.transform = `translateX(-${currentSlide * 20}%)`;
         dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
       }
       function next() {
         currentSlide = (currentSlide + 1) % total;
         update();
+        start();
       }
       function prev() {
         currentSlide = (currentSlide - 1 + total) % total;
         update();
+        start();
       }
-      function start() { intervalId = setInterval(next, 4000); }
-      function stop() { clearInterval(intervalId); }
+      function start() {
+        stop();
+        const duration = (currentSlide === 0) ? 5000 : 2500;
+        timeoutId = setTimeout(next, duration);
+      }
+      function stop() { clearTimeout(timeoutId); }
 
       nextBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         next();
-        stop();
-        start();
       });
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         prev();
-        stop();
-        start();
       });
       dots.forEach((dot, idx) => {
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
           currentSlide = idx;
           update();
-          stop();
           start();
         });
       });
