@@ -707,11 +707,9 @@
       overflow: hidden;
       margin-bottom: 22px;
       position: relative;
-      aspect-ratio: 9 / 16;
-      max-width: 240px;
       margin-left: auto;
       margin-right: auto;
-      background: var(--surface-subtle);
+      background: var(--bg);
       border: 1px solid var(--border);
       text-decoration: none;
       color: inherit;
@@ -724,8 +722,27 @@
     .reels-cover img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
+    }
+    .reels-cover--portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 240px;
+    }
+    .reels-cover--portrait img {
+      object-fit: cover;
+      object-position: center top;
+    }
+    .reels-cover--landscape {
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+    }
+    .reels-cover--landscape img {
+      object-fit: cover;
+      object-position: center;
+    }
+    .reels-cover--contain img {
+      object-fit: contain;
+      background: var(--bg);
     }
     .reels-badge {
       position: absolute;
@@ -962,22 +979,39 @@
           </div>
         </article>
 
-        <!-- Proyek 03: Hobee Indonesia -->
+        <!-- Proyek 03: Hobee Indonesia (Auto-Slider 1:1 + Split Modal) -->
         <article class="work-item" data-aos="fade-up" data-aos-delay="160">
-          <div class="work-thumb glightbox" data-glightbox="title: 03. Hobee Indonesia; description: Eksplorasi pameran visual dan identitas hobi dengan tata letak terstruktur.">
-            <img src="assets/hobee-01.jpg" alt="Visual pameran Hobee Indonesia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="slot-guide">
+          <div class="work-thumb" id="open-hobee-modal" role="button" tabindex="0" aria-label="Buka galeri Hobee Indonesia">
+            <div class="slider-wrapper" id="hobee-slider">
+              <div class="slider-track">
+                <div class="slide"><img src="assets/hobee-01.jpg" alt="Hobee Slide 1" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
+                <div class="slide"><img src="assets/hobee-02.jpg" alt="Hobee Slide 2" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
+                <div class="slide"><img src="assets/hobee-03.jpg" alt="Hobee Slide 3" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
+                <div class="slide"><img src="assets/hobee-04.jpg" alt="Hobee Slide 4" onerror="this.parentElement.style.display='none'; checkAllSlidesHidden('hobee-slider', 'hobee-fallback');"></div>
+              </div>
+              <div class="slider-nav">
+                <button class="slider-btn prev" type="button" aria-label="Slide sebelumnya">&lt;</button>
+                <button class="slider-btn next" type="button" aria-label="Slide berikutnya">&gt;</button>
+              </div>
+              <div class="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+              </div>
+            </div>
+            <div class="slot-guide" id="hobee-fallback">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-              <span>Hobee Indonesia (1:1) &mdash; <code>assets/hobee-01.jpg</code></span>
+              <span>Hobee Indonesia (1:1) &mdash; <code>assets/hobee-01.jpg</code> s.d. <code>04.jpg</code></span>
             </div>
           </div>
           <div>
-            <div class="work-meta">03 &middot; Brand Showcase &middot; 2025</div>
-            <h3 class="work-title">Hobee Indonesia</h3>
+            <h3 class="work-title">
+              <button type="button" class="work-title-btn" id="open-hobee-modal-title">Hobee Indonesia</button>
+            </h3>
             <p class="work-desc">
-              Eksplorasi identitas hobi melalui grid rapi dan hierarki visual tegas untuk memperkuat karakter merek di media cetak maupun pameran.
+              Eksplorasi identitas hobi dan tata letak pameran visual.
             </p>
-            <div class="work-scope">Identitas Visual &middot; Tata Letak</div>
           </div>
         </article>
 
@@ -1157,7 +1191,7 @@
         </div>
 
         <div class="modal-right">
-          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="reels-cover-link" aria-label="Tonton Reels Moren Indonesia di Instagram">
+          <a href="https://www.instagram.com/reel/DFZoJSBpmOp/" target="_blank" rel="noopener noreferrer" class="reels-cover reels-cover--portrait" id="reels-cover-link" aria-label="Tonton Reels Moren Indonesia di Instagram">
             <img src="assets/coverreelmoren-01.png" alt="Cover Reels Moren Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
@@ -1223,7 +1257,7 @@
         </div>
 
         <div class="modal-right">
-          <a href="https://www.instagram.com/p/DYcjGC9yVp8/" target="_blank" rel="noopener noreferrer" class="reels-cover" id="mobizz-reels-cover-link" aria-label="Tonton Reels Mobizz Indonesia di Instagram">
+          <a href="https://www.instagram.com/p/DYcjGC9yVp8/" target="_blank" rel="noopener noreferrer" class="reels-cover reels-cover--landscape" id="mobizz-reels-cover-link" aria-label="Tonton Reels Mobizz Indonesia di Instagram">
             <img src="assets/coverreelmobizz-01.jpeg" alt="Cover Reels Mobizz Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong>[ Arsip Gambar Belum Tersedia ]</strong>
@@ -1234,6 +1268,72 @@
           </a>
           <p>Konten video pendek dan materi promosi digital Mobizz Indonesia di Instagram Reels.</p>
           <a href="https://www.instagram.com/p/DYcjGC9yVp8/" target="_blank" rel="noopener noreferrer" class="btn" id="mobizz-reels-btn" style="width:100%;">Buka Reels &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Split Gallery Modal for Hobee -->
+  <div class="modal-overlay" id="hobee-modal" role="dialog" aria-modal="true" aria-labelledby="hobee-modal-title">
+    <div class="modal-container">
+      <button class="modal-close" id="close-hobee-modal" type="button" aria-label="Tutup modal">&times;</button>
+
+      <header class="modal-header">
+        <div class="modal-eyebrow">03 &middot; Brand Showcase &middot; 2025</div>
+        <h3 id="hobee-modal-title">Hobee Indonesia</h3>
+        <p class="modal-desc">
+          Eksplorasi identitas hobi melalui grid rapi dan hierarki visual tegas untuk memperkuat karakter merek di media cetak maupun pameran.
+        </p>
+        <ul class="modal-scope-list" aria-label="Peran dan ruang lingkup pekerjaan">
+          <li>Identitas Visual</li>
+          <li>Tata Letak</li>
+        </ul>
+      </header>
+
+      <div class="modal-split">
+        <div class="modal-left">
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-01.jpg">
+            <img src="assets/hobee-01.jpg" alt="Hobee Indonesia 01" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/hobee-01.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-02.jpg">
+            <img src="assets/hobee-02.jpg" alt="Hobee Indonesia 02" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/hobee-02.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-03.jpg">
+            <img src="assets/hobee-03.jpg" alt="Hobee Indonesia 03" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/hobee-03.jpg</code></span>
+            </div>
+          </a>
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-04.jpg">
+            <img src="assets/hobee-04.jpg" alt="Hobee Indonesia 04" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Gambar Belum Ada ]</strong>
+              <span><code>assets/hobee-04.jpg</code></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="modal-right">
+          <a href="https://www.instagram.com/p/DW1G1clD1g6/" target="_blank" rel="noopener noreferrer" class="reels-cover reels-cover--landscape reels-cover--contain" id="hobee-reels-cover-link" aria-label="Tonton Reels Hobee Indonesia di Instagram">
+            <img src="assets/coverreel-hobee-01.jpg" alt="Cover Reels Hobee Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="slot-guide">
+              <strong>[ Arsip Gambar Belum Tersedia ]</strong>
+              <span>Reels Cover (9:16) &mdash; <code>assets/coverreel-hobee-01.jpg</code></span>
+            </div>
+            <span class="reels-badge">IG Reels</span>
+            <div class="play-icon" aria-hidden="true">&#9654;</div>
+          </a>
+          <p>Konten video pendek dan eksplorasi visual Hobee Indonesia di Instagram Reels.</p>
+          <a href="https://www.instagram.com/p/DW1G1clD1g6/" target="_blank" rel="noopener noreferrer" class="btn" id="hobee-reels-btn" style="width:100%;">Buka Reels &#8599;</a>
         </div>
       </div>
     </div>
@@ -1267,6 +1367,11 @@
     });
     GLightbox({
       selector: '.glightbox-mobizz-modal',
+      touchNavigation: true,
+      loop: true
+    });
+    GLightbox({
+      selector: '.glightbox-hobee-modal',
       touchNavigation: true,
       loop: true
     });
@@ -1325,6 +1430,13 @@
       triggerIds: ['open-mobizz-modal', 'open-mobizz-modal-title'],
       closeBtnId: 'close-mobizz-modal',
       stopPropIds: ['mobizz-reels-btn', 'mobizz-reels-cover-link']
+    });
+
+    setupModal({
+      modalId: 'hobee-modal',
+      triggerIds: ['open-hobee-modal', 'open-hobee-modal-title'],
+      closeBtnId: 'close-hobee-modal',
+      stopPropIds: ['hobee-reels-btn', 'hobee-reels-cover-link']
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1407,6 +1519,7 @@
 
     initSlider('moren-slider');
     initSlider('mobizz-slider');
+    initSlider('hobee-slider');
 
     // Tombol Kembali ke Atas
     document.getElementById('backToTopBtn').addEventListener('click', () => {
