@@ -674,6 +674,32 @@
       max-width: 780px;
       margin-bottom: 16px;
     }
+    .modal-case-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 16px 0;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .case-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .case-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .case-value {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
     .modal-scope-list {
       list-style: none;
       display: flex;
@@ -744,6 +770,12 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+    .modal-left .modal-img-box:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 6;
+      padding: 0;
+      background: var(--bg);
     }
     .modal-right {
       padding: 36px;
@@ -880,6 +912,10 @@
       }
     }
     @media (max-width: 820px) {
+      .modal-case-strip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
       .modal-header {
         padding: 28px 52px 22px 24px;
       }
@@ -945,9 +981,10 @@
           <a href="mailto:zaidane.firdaus26@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/muhammad-zaidane-firdaus/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
         </div>
+        <p data-i18n="hero-meta" style="margin-top:14px; font-size:13px; color:var(--text-muted); opacity:0.8; letter-spacing:0.01em;">Jakarta (UTC+7) &middot; Remote &amp; Freelance &middot; Available Jan 2027</p>
       </div>
       <div class="hero-media">
-        <img src="zaidane-hero.png" alt="Potret Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <img src="zaidane-hero.png" alt="Portrait of Muhammad Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="slot-guide">
           <strong>[ Arsip Gambar Belum Tersedia ]</strong>
           <span>Foto Hero (3:4) &mdash; Letakkan file di <code>zaidane-hero.png</code></span>
@@ -1147,7 +1184,7 @@
       <div class="about-grid">
         <div class="about-copy">
           <p data-i18n="about_p1">
-            I graduated in Digital Communication from Universitas Mercu Buana with a 3.74 GPA, and creative work has always been where I naturally lock in. Across my experience in branding, layout, photo, video, and copy, I enjoy taking a campaign from rough idea to finished assets that actually make sense together. Now I bring that same hands-on discipline into remote and local teams, delivering clean execution, clear communication, and reliable turnaround.
+            I lead creative execution from rough brief to finished assets&mdash;spanning brand identity, layout, photo, video, and copy&mdash;with a focus on building systems that actually hold together across channels. Whether working inside a 4-person team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams. (B.A. in Digital Communication, Universitas Mercu Buana.)
           </p>
         </div>
 
@@ -1213,24 +1250,40 @@
         <p class="modal-desc" data-i18n="moren-modal-desc">
           Electric car rental partnership program that lets partners run a rental business without handling licensing, vehicle purchasing, servicing, annual taxes, operations, or staffing.
         </p>
+        <div class="modal-case-strip">
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-role">Role</span>
+            <span class="case-value" data-i18n="moren-case-role">Creative Staff (4-person team) &mdash; End-to-End Owner from 0</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-challenge">Challenge</span>
+            <span class="case-value" data-i18n="moren-case-challenge">Building an EV rental partnership brand from scratch&mdash;unifying logo, product knowledge, and social execution before handoff.</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
+            <span class="case-value" data-i18n="moren-case-outcome">Launched from zero to steady daily operations (including DMs &amp; comments), then handed over to a dedicated operator.</span>
+          </div>
+        </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
           <li>Brainstorming</li>
           <li>Logo Making</li>
+          <li>Product Knowledge</li>
           <li>Photography</li>
           <li>Videography</li>
           <li>Graphic Design</li>
           <li>Video Editing</li>
           <li>Copywriting</li>
+          <li>Posting, DM &amp; Comments</li>
         </ul>
       </header>
 
       <div class="modal-split">
         <div class="modal-left">
-          <a class="modal-img-box glightbox-modal" href="assets/moren-logo.png">
-            <img src="assets/moren-logo.png" alt="Moren Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <a class="modal-img-box glightbox-modal" href="assets/moren-logo-wide.png">
+            <img src="assets/moren-logo-wide.png" alt="Moren Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong data-i18n="modal-img-missing">[ Image Missing ]</strong>
-              <span><code>assets/moren-logo.png</code></span>
+              <span><code>assets/moren-logo-wide.png</code></span>
             </div>
           </a>
           <a class="modal-img-box glightbox-modal" href="assets/moren-01.png">
@@ -1289,21 +1342,38 @@
         <div class="modal-eyebrow" data-i18n="mobizz-modal-eyebrow">02 &middot; Visual System &middot; 2025</div>
         <h3 id="mobizz-modal-title">Mobizz Indonesia</h3>
         <p class="modal-desc" data-i18n="mobizz-modal-desc">
-          A mobility visual system and digital promo suite focused on clear information through typography and consistent layout rhythm.
+          Translating product positioning into structured visuals, shoots, edits, and publishing flows built for broader multi-channel reach.
         </p>
+        <div class="modal-case-strip">
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-role">Role</span>
+            <span class="case-value" data-i18n="mobizz-case-role">Solo End-to-End (from 0 to current)</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-challenge">Challenge</span>
+            <span class="case-value" data-i18n="mobizz-case-challenge">Establishing a new brand identity and multi-channel content workflow from scratch without a supporting team.</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
+            <span class="case-value" data-i18n="mobizz-case-outcome">Independently launched and continues running the full visual system and publishing pipeline to its current state.</span>
+          </div>
+        </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
-          <li data-i18n="mobizz-scope-1">Visual Identity</li>
-          <li data-i18n="mobizz-scope-2">Promo Assets</li>
+          <li data-i18n="mobizz-scope-1">Product Framing</li>
+          <li data-i18n="mobizz-scope-2">Photography &amp; Videography</li>
+          <li data-i18n="mobizz-scope-3">Graphic Design</li>
+          <li data-i18n="mobizz-scope-4">Video Editing</li>
+          <li data-i18n="mobizz-scope-5">Publishing Flow</li>
         </ul>
       </header>
 
       <div class="modal-split">
         <div class="modal-left">
-          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-logo.png">
-            <img src="assets/mobizz-logo.png" alt="Mobizz Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-logo-wide.png">
+            <img src="assets/mobizz-logo-wide.png" alt="Mobizz Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong data-i18n="modal-img-missing">[ Image Missing ]</strong>
-              <span><code>assets/mobizz-logo.png</code></span>
+              <span><code>assets/mobizz-logo-wide.png</code></span>
             </div>
           </a>
           <a class="modal-img-box glightbox-mobizz-modal" href="assets/mobizz-01.jpg">
@@ -1341,7 +1411,7 @@
             <img src="assets/coverreelmobizz-01.jpeg" alt="Cover Reels Mobizz Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong data-i18n="modal-archive-missing">[ Image Archive Unavailable ]</strong>
-              <span>Reels Cover (9:16) &mdash; <code>assets/coverreelmobizz-01.jpeg</code></span>
+              <span>Reels Cover (16:9) &mdash; <code>assets/coverreelmobizz-01.jpeg</code></span>
             </div>
             <span class="reels-badge">IG Reels</span>
             <div class="play-icon" aria-hidden="true">&#9654;</div>
@@ -1362,21 +1432,38 @@
         <div class="modal-eyebrow" data-i18n="hobee-modal-eyebrow">03 &middot; Brand Showcase &middot; 2025</div>
         <h3 id="hobee-modal-title">Hobee Indonesia</h3>
         <p class="modal-desc" data-i18n="hobee-modal-desc">
-          A hobby brand identity exploration built with a clean grid and strong visual hierarchy to sharpen brand character across print and exhibition spaces.
+          Running end-to-end content production—from fast ideation, shooting, and editing to scheduling and ongoing account upkeep—while keeping visual cohesion intact.
         </p>
+        <div class="modal-case-strip">
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-role">Role</span>
+            <span class="case-value" data-i18n="hobee-case-role">Started in 4-person team &rarr; Solo Handler</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-challenge">Challenge</span>
+            <span class="case-value" data-i18n="hobee-case-challenge">Keeping product brainstorming, logo, room tours, promo ideas, and direct customer handling aligned after shifting to solo ownership.</span>
+          </div>
+          <div class="case-item">
+            <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
+            <span class="case-value" data-i18n="hobee-case-outcome">Maintained a cohesive brand, content flow, and responsive customer communication independently.</span>
+          </div>
+        </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
-          <li data-i18n="hobee-scope-1">Visual Identity</li>
-          <li data-i18n="hobee-scope-2">Layout Design</li>
+          <li data-i18n="hobee-scope-1">Product Brainstorming</li>
+          <li data-i18n="hobee-scope-2">Logo Making</li>
+          <li data-i18n="hobee-scope-3">Room Tour Content</li>
+          <li data-i18n="hobee-scope-4">Promo Ideation</li>
+          <li data-i18n="hobee-scope-5">Customer Handling</li>
         </ul>
       </header>
 
       <div class="modal-split">
         <div class="modal-left">
-          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-logo.png">
-            <img src="assets/hobee-logo.png" alt="Hobee Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-logo-wide.png">
+            <img src="assets/hobee-logo-wide.png" alt="Hobee Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong data-i18n="modal-img-missing">[ Image Missing ]</strong>
-              <span><code>assets/hobee-logo.png</code></span>
+              <span><code>assets/hobee-logo-wide.png</code></span>
             </div>
           </a>
           <a class="modal-img-box glightbox-hobee-modal" href="assets/hobee-01.jpg">
@@ -1414,7 +1501,7 @@
             <img src="assets/coverreel-hobee-01.jpg" alt="Cover Reels Hobee Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="slot-guide">
               <strong data-i18n="modal-archive-missing">[ Image Archive Unavailable ]</strong>
-              <span>Reels Cover (9:16) &mdash; <code>assets/coverreel-hobee-01.jpg</code></span>
+              <span>Reels Cover (16:9) &mdash; <code>assets/coverreel-hobee-01.jpg</code></span>
             </div>
             <span class="reels-badge">IG Reels</span>
             <div class="play-icon" aria-hidden="true">&#9654;</div>
@@ -1617,7 +1704,8 @@
     // EN / ID Language Toggle (default EN, saved in localStorage)
     const i18n = {
       en: {
-        page_title: 'Zaidane Firdaus — Graphic Designer & Visual Identity',
+        page_title: 'Muhammad Zaidane Firdaus — Creative Lead & Brand Designer',
+        'hero-meta': 'Jakarta (UTC+7) &middot; Remote &amp; Freelance &middot; Available Jan 2027',
         'hero-greeting': 'CREATIVE &amp; VISUAL DESIGN',
         'hero-title': 'Building visual identities &amp; brands that <span>earn attention.</span>',
         'hero-lead': 'Multidisciplinary designer from Jakarta turning raw briefs into cohesive visuals, edits, and copy without bloated agency fluff.',
@@ -1647,7 +1735,7 @@
         svc6_desc: 'Headlines, captions, and promo scripts that stay concise, relevant, and easy to read.',
         tentang_h2: 'About &amp; Experience',
         tentang_tag: 'Profile',
-        about_p1: 'I graduated in Digital Communication from Universitas Mercu Buana with a 3.74 GPA, and creative work has always been where I naturally lock in. Across my experience in branding, layout, photo, video, and copy, I enjoy taking a campaign from rough idea to finished assets that actually make sense together. Now I bring that same hands-on discipline into remote and local teams, delivering clean execution, clear communication, and reliable turnaround.',
+        about_p1: 'I lead creative execution from rough brief to finished assets&mdash;spanning brand identity, layout, photo, video, and copy&mdash;with a focus on building systems that actually hold together across channels. Whether working inside a 4-person team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams. (B.A. in Digital Communication, Universitas Mercu Buana.)',
         exp_heading: 'Career Journey',
         exp1_period: '2025 &ndash; Present',
         kontak_h2: 'Open for remote &amp; local roles',
@@ -1668,21 +1756,40 @@
         'moren-reels-aria': 'Watch Moren Indonesia Reels on Instagram',
         'moren-reels-desc': 'See how the electric mobility story is packaged into dynamic visual content on Instagram Reels.',
         'mobizz-modal-eyebrow': '02 &middot; Visual System &middot; 2025',
-        'mobizz-modal-desc': 'A mobility visual system and digital promo suite focused on clear information through typography and consistent layout rhythm.',
-        'mobizz-scope-1': 'Visual Identity',
-        'mobizz-scope-2': 'Promo Assets',
+        'mobizz-modal-desc': 'Translating product positioning into structured visuals, shoots, edits, and publishing flows built for broader multi-channel reach.',
+        'mobizz-scope-1': 'Product Framing',
+        'mobizz-scope-2': 'Photography &amp; Videography',
+        'mobizz-scope-3': 'Graphic Design',
+        'mobizz-scope-4': 'Video Editing',
+        'mobizz-scope-5': 'Publishing Flow',
         'mobizz-reels-aria': 'Watch Mobizz Indonesia Reels on Instagram',
         'mobizz-reels-desc': 'Short-form video content and digital promotional assets for Mobizz Indonesia on Instagram Reels.',
         'hobee-modal-eyebrow': '03 &middot; Brand Showcase &middot; 2025',
-        'hobee-modal-desc': 'A hobby brand identity exploration built with a clean grid and strong visual hierarchy to sharpen brand character across print and exhibition spaces.',
-        'hobee-scope-1': 'Visual Identity',
-        'hobee-scope-2': 'Layout Design',
+        'hobee-modal-desc': 'Running end-to-end content production—from fast ideation, shooting, and editing to scheduling and ongoing account upkeep—while keeping visual cohesion intact.',
+        'hobee-scope-1': 'Product Brainstorming',
+        'hobee-scope-2': 'Logo Making',
+        'hobee-scope-3': 'Room Tour Content',
+        'hobee-scope-4': 'Promo Ideation',
+        'hobee-scope-5': 'Customer Handling',
         'hobee-reels-aria': 'Watch Hobee Indonesia Reels on Instagram',
         'hobee-reels-desc': 'Short-form video content and visual exploration for Hobee Indonesia on Instagram Reels.',
+        'case-label-role': 'Role',
+        'case-label-challenge': 'Challenge',
+        'case-label-outcome': 'Outcome',
+        'moren-case-role': 'Creative Staff (4-person team) &mdash; End-to-End Owner from 0',
+        'moren-case-challenge': 'Building an EV rental partnership brand from scratch&mdash;unifying logo, product knowledge, and social execution before handoff.',
+        'moren-case-outcome': 'Launched from zero to steady daily operations (including DMs &amp; comments), then handed over to a dedicated operator.',
+        'mobizz-case-role': 'Solo End-to-End (from 0 to current)',
+        'mobizz-case-challenge': 'Establishing a new brand identity and multi-channel content workflow from scratch without a supporting team.',
+        'mobizz-case-outcome': 'Independently launched and continues running the full visual system and publishing pipeline to its current state.',
+        'hobee-case-role': 'Started in 4-person team &rarr; Solo Handler',
+        'hobee-case-challenge': 'Keeping product brainstorming, logo, room tours, promo ideas, and direct customer handling aligned after shifting to solo ownership.',
+        'hobee-case-outcome': 'Maintained a cohesive brand, content flow, and responsive customer communication independently.',
         'modal-open-reels': 'Open Reels &#8599;'
       },
       id: {
-        page_title: 'Zaidane Firdaus — Desainer Grafis & Identitas Visual',
+        page_title: 'Muhammad Zaidane Firdaus — Creative Lead & Desainer Brand',
+        'hero-meta': 'Jakarta (UTC+7) &middot; Remote &amp; Freelance &middot; Siap mulai Jan 2027',
         'hero-greeting': 'DESAIN VISUAL &amp; KREATIF',
         'hero-title': 'Membangun identitas visual &amp; brand yang <span>bikin nengok.</span>',
         'hero-lead': 'Desainer dari Jakarta yang ngubah brief mentah jadi visual, editan, dan copy yang rapi tanpa basa-basi agensi.',
@@ -1712,7 +1819,7 @@
         svc6_desc: 'Penulisan headline, caption, dan naskah promosi yang ringkas, relevan, dan enak dibaca.',
         tentang_h2: 'Tentang &amp; Pengalaman',
         tentang_tag: 'Profil',
-        about_p1: 'Saya lulusan Digital Communication dari Universitas Mercu Buana dengan IPK 3,74, dan kerja kreatif memang selalu jadi ruang yang paling bikin saya nyambung. Dari pengalaman di branding, layout, foto, video, sampai copy, saya senang bawa kampanye dari ide kasar jadi aset jadi yang saling menguatkan. Sekarang disiplin kerja yang sama saya bawa ke tim remote maupun lokal, dengan eksekusi yang rapi, komunikasi jelas, dan ritme yang bisa diandalkan.',
+        about_p1: 'Saya menangani eksekusi kreatif dari brief mentah hingga aset jadi&mdash;mulai dari identitas brand, tata letak, foto, video, sampai copy&mdash;agar semuanya saling menguatkan di berbagai kanal. Baik di dalam tim beranggotakan 4 orang maupun memegang brand secara solo dari nol, fokus saya tetap sama: komunikasi yang jelas, alur kerja ramah remote, dan ritme yang bisa diandalkan. (Lulusan Digital Communication, Universitas Mercu Buana.)',
         exp_heading: 'Perjalanan Profesional',
         exp1_period: '2025 &ndash; Sekarang',
         kontak_h2: 'Terbuka untuk peran remote &amp; lokal',
@@ -1733,17 +1840,35 @@
         'moren-reels-aria': 'Tonton Reels Moren Indonesia di Instagram',
         'moren-reels-desc': 'Lihat bagaimana narasi mobilitas listrik dikemas lewat konten visual yang dinamis di Instagram Reels.',
         'mobizz-modal-eyebrow': '02 &middot; Sistem Visual &middot; 2025',
-        'mobizz-modal-desc': 'Sistem visual mobilitas dan materi promosi digital yang menonjolkan kejelasan informasi lewat tipografi dan ritme tata letak yang konsisten.',
-        'mobizz-scope-1': 'Identitas Visual',
-        'mobizz-scope-2': 'Aset Promosi',
+        'mobizz-modal-desc': 'Menerjemahkan posisi produk jadi visual, shoot, editan, dan alur tayang yang rapi untuk jangkauan lintas kanal yang lebih luas.',
+        'mobizz-scope-1': 'Framing Produk',
+        'mobizz-scope-2': 'Fotografi &amp; Videografi',
+        'mobizz-scope-3': 'Desain Grafis',
+        'mobizz-scope-4': 'Editing Video',
+        'mobizz-scope-5': 'Alur Tayang',
         'mobizz-reels-aria': 'Tonton Reels Mobizz Indonesia di Instagram',
         'mobizz-reels-desc': 'Konten video pendek dan materi promosi digital Mobizz Indonesia di Instagram Reels.',
         'hobee-modal-eyebrow': '03 &middot; Brand Showcase &middot; 2025',
-        'hobee-modal-desc': 'Eksplorasi identitas hobi melalui grid rapi dan hierarki visual tegas untuk memperkuat karakter merek di media cetak maupun pameran.',
-        'hobee-scope-1': 'Identitas Visual',
-        'hobee-scope-2': 'Tata Letak',
+        'hobee-modal-desc': 'Menjalankan produksi konten dari ideasi cepat, pengambilan gambar, editing, hingga penjadwalan dan maintenance akun agar identitas visual tetap nyambung.',
+        'hobee-scope-1': 'Brainstorming Produk',
+        'hobee-scope-2': 'Logo Making',
+        'hobee-scope-3': 'Konten Room Tour',
+        'hobee-scope-4': 'Ide Promo',
+        'hobee-scope-5': 'Customer Handling',
         'hobee-reels-aria': 'Tonton Reels Hobee Indonesia di Instagram',
         'hobee-reels-desc': 'Konten video pendek dan eksplorasi visual Hobee Indonesia di Instagram Reels.',
+        'case-label-role': 'Peran',
+        'case-label-challenge': 'Tantangan',
+        'case-label-outcome': 'Hasil',
+        'moren-case-role': 'Staf Kreatif (tim 4 orang) &mdash; Pemegang End-to-End dari 0',
+        'moren-case-challenge': 'Membangun brand kemitraan rental mobil listrik dari nol&mdash;menyatukan logo, product knowledge, hingga eksekusi medsos sebelum serah terima.',
+        'moren-case-outcome': 'Berjalan dari nol hingga operasional harian stabil (termasuk DM &amp; komentar), lalu diserahterimakan ke operator lain.',
+        'mobizz-case-role': 'Solo End-to-End (dari 0 hingga sekarang)',
+        'mobizz-case-challenge': 'Membangun identitas brand baru dan alur konten lintas kanal dari nol tanpa tim pendukung.',
+        'mobizz-case-outcome': 'Berhasil meluncurkan dan terus menjalankan sistem visual serta alur tayang secara mandiri hingga kondisi sekarang.',
+        'hobee-case-role': 'Awalnya tim 4 orang &rarr; Solo Handler',
+        'hobee-case-challenge': 'Menjaga brainstorming produk, logo, room tour, ide promo, dan handling pelanggan langsung tetap selaras saat dipegang sendiri.',
+        'hobee-case-outcome': 'Menjaga konsistensi brand, alur konten, dan komunikasi pelanggan langsung secara mandiri.',
         'modal-open-reels': 'Buka Reels &#8599;'
       }
     };
