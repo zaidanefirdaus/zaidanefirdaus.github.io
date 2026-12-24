@@ -10,15 +10,22 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Muhammad Zaidane Firdaus — Creative Lead &amp; Brand Designer" />
   <meta property="og:description" content="Multidisciplinary designer from Jakarta turning raw briefs into cohesive visual identities, edits, and copy without bloated agency fluff." />
-  <meta property="og:image" content="/zaidane-hero.png" />
+  <meta property="og:image" content="/assets/og-hero-v2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Muhammad Zaidane Firdaus — Creative Lead &amp; Brand Designer portfolio hero" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Muhammad Zaidane Firdaus — Creative Lead &amp; Brand Designer" />
   <meta name="twitter:description" content="Multidisciplinary designer from Jakarta turning raw briefs into cohesive visual identities, edits, and copy without bloated agency fluff." />
-  <meta name="twitter:image" content="/zaidane-hero.png" />
+  <meta name="twitter:image" content="/assets/og-hero-v2.jpg" />
   <meta name="twitter:image:alt" content="Muhammad Zaidane Firdaus — Creative Lead &amp; Brand Designer portfolio hero" />
+
+  <!-- Google Fonts: Space Grotesk (Display) + Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- CDN: GLightbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
@@ -34,7 +41,8 @@
       --border-strong: rgba(243, 239, 230, 0.32);
       --text-muted: rgba(243, 239, 230, 0.76);
       --surface-subtle: rgba(243, 239, 230, 0.04);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,11 +72,12 @@
       z-index: 100;
     }
     .nav-logo {
-      font-weight: 800;
-      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
       color: var(--text);
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .nav-links {
       display: flex;
@@ -150,7 +159,6 @@
       grid-template-columns: 7fr 5fr;
       gap: 56px;
       align-items: center;
-      border-bottom: 1px solid var(--border);
     }
     .hero-content {
       max-width: 660px;
@@ -165,9 +173,10 @@
       margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
-      line-height: 1.1;
-      font-weight: 900;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 3.65rem);
+      line-height: 1.08;
+      font-weight: 700;
       letter-spacing: -0.035em;
       margin-bottom: 22px;
       color: var(--text);
@@ -254,9 +263,10 @@
       scroll-margin-top: 96px;
     }
     .section-header h2 {
-      font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
       color: var(--text);
     }
     .section-tag {
@@ -312,9 +322,10 @@
       margin-bottom: 6px;
     }
     .work-title {
+      font-family: var(--font-display);
       font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       margin-bottom: 8px;
       color: var(--text);
     }
@@ -479,8 +490,22 @@
     .about-copy p {
       font-size: 1.08rem;
       color: var(--text-muted);
-      line-height: 1.75;
-      margin-bottom: 18px;
+      line-height: 1.72;
+      margin-bottom: 16px;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    .about-copy p.about-edu {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      opacity: 0.78;
+      margin-top: 20px;
+      margin-bottom: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      hyphens: none;
     }
     .about-copy p strong {
       color: var(--text);
@@ -984,10 +1009,10 @@
         <p data-i18n="hero-meta" style="margin-top:14px; font-size:13px; color:var(--text-muted); opacity:0.8; letter-spacing:0.01em;">Jakarta (UTC+7) &middot; Remote &amp; Freelance &middot; Available Jan 2027</p>
       </div>
       <div class="hero-media">
-        <img src="zaidane-hero.png" alt="Portrait of Muhammad Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <img src="assets/zaidane-hero-opt.jpg" alt="Portrait of Muhammad Zaidane Firdaus" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="slot-guide">
-          <strong>[ Arsip Gambar Belum Tersedia ]</strong>
-          <span>Foto Hero (3:4) &mdash; Letakkan file di <code>zaidane-hero.png</code></span>
+          <strong>[ Image Archive Unavailable ]</strong>
+          <span>Hero Photo (3:4) &mdash; <code>assets/zaidane-hero-opt.jpg</code></span>
         </div>
       </div>
     </header>
@@ -1184,7 +1209,13 @@
       <div class="about-grid">
         <div class="about-copy">
           <p data-i18n="about_p1">
-            I lead creative execution from rough brief to finished assets&mdash;spanning brand identity, layout, photo, video, and copy&mdash;with a focus on building systems that actually hold together across channels. Whether working inside a 4-person team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams. (B.A. in Digital Communication, Universitas Mercu Buana.)
+            I lead creative execution from rough brief to finished assets, spanning brand identity, layout, photo, video, and copy. My focus is building systems that hold together cleanly across channels.
+          </p>
+          <p data-i18n="about_p2">
+            Whether working inside a <span style="white-space:nowrap;">4-person</span> team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams.
+          </p>
+          <p class="about-edu" data-i18n="about_edu">
+            B.A. in Digital Communication, Universitas Mercu Buana
           </p>
         </div>
 
@@ -1213,6 +1244,9 @@
               <span class="experience-period">2022</span>
             </li>
           </ul>
+          <div style="margin-top:24px;">
+            <a href="assets/cv-ats-m-zaidane-firdaus.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cv-btn">Download CV (PDF) &#8599;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1735,9 +1769,12 @@
         svc6_desc: 'Headlines, captions, and promo scripts that stay concise, relevant, and easy to read.',
         tentang_h2: 'About &amp; Experience',
         tentang_tag: 'Profile',
-        about_p1: 'I lead creative execution from rough brief to finished assets&mdash;spanning brand identity, layout, photo, video, and copy&mdash;with a focus on building systems that actually hold together across channels. Whether working inside a 4-person team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams. (B.A. in Digital Communication, Universitas Mercu Buana.)',
+        about_p1: 'I lead creative execution from rough brief to finished assets, spanning brand identity, layout, photo, video, and copy. My focus is building systems that hold together cleanly across channels.',
+        about_p2: 'Whether working inside a <span style="white-space:nowrap;">4-person</span> team or owning a brand solo from zero, I prioritize clear communication, async-friendly workflows, and reliable turnaround for remote and local teams.',
+        about_edu: 'B.A. in Digital Communication, Universitas Mercu Buana',
         exp_heading: 'Career Journey',
         exp1_period: '2025 &ndash; Present',
+        'cv-btn': 'Download CV (PDF) &#8599;',
         kontak_h2: 'Open for remote &amp; local roles',
         kontak_p: 'Share a brief, a role, or a quick intro. I usually reply within a day.',
         footer_top: 'Back to Top &uarr;',
@@ -1819,9 +1856,12 @@
         svc6_desc: 'Penulisan headline, caption, dan naskah promosi yang ringkas, relevan, dan enak dibaca.',
         tentang_h2: 'Tentang &amp; Pengalaman',
         tentang_tag: 'Profil',
-        about_p1: 'Saya menangani eksekusi kreatif dari brief mentah hingga aset jadi&mdash;mulai dari identitas brand, tata letak, foto, video, sampai copy&mdash;agar semuanya saling menguatkan di berbagai kanal. Baik di dalam tim beranggotakan 4 orang maupun memegang brand secara solo dari nol, fokus saya tetap sama: komunikasi yang jelas, alur kerja ramah remote, dan ritme yang bisa diandalkan. (Lulusan Digital Communication, Universitas Mercu Buana.)',
+        about_p1: 'Saya menangani eksekusi kreatif dari brief mentah hingga aset jadi, mulai dari identitas brand, tata letak, foto, video, sampai copy. Fokusnya adalah membangun sistem visual yang saling menguatkan di berbagai kanal.',
+        about_p2: 'Baik di dalam tim <span style="white-space:nowrap;">4 orang</span> maupun memegang brand secara solo dari nol, saya mengutamakan komunikasi yang jelas, alur kerja ramah remote, dan ritme yang bisa diandalkan.',
+        about_edu: 'Lulusan Digital Communication, Universitas Mercu Buana',
         exp_heading: 'Perjalanan Profesional',
         exp1_period: '2025 &ndash; Sekarang',
+        'cv-btn': 'Unduh CV (PDF) &#8599;',
         kontak_h2: 'Terbuka untuk peran remote &amp; lokal',
         kontak_p: 'Kirim brief, info posisi, atau sapaan singkat. Biasanya dibalas dalam sehari.',
         footer_top: 'Kembali ke Atas &uarr;',
