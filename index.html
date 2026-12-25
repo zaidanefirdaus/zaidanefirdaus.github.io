@@ -480,6 +480,83 @@
       line-height: 1.55;
     }
 
+    /* Tools & Stack — FRAMELESS */
+    .tools-strip {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .tool-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tool-group-value {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Side Projects / Independent Channels — FRAMELESS */
+    .side-list {
+      list-style: none;
+    }
+    .side-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .side-row:first-child {
+      border-top: 1px solid var(--border);
+    }
+    .side-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .side-handle {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+    .side-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .side-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .side-link:hover,
+    .side-link:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
     /* About & Pengalaman — FRAMELESS */
     .about-grid {
       display: grid;
@@ -924,6 +1001,10 @@
       .services-list {
         grid-template-columns: 1fr;
       }
+      .tools-strip {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
     }
     @media (max-width: 900px) {
       header.hero {
@@ -963,6 +1044,11 @@
       .work-grid {
         grid-template-columns: 1fr;
         gap: 36px;
+      }
+      .side-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        justify-items: start;
       }
       .section-header {
         margin-top: 72px;
@@ -1197,6 +1283,47 @@
           </div>
         </li>
       </ul>
+      <div class="tools-strip" aria-label="Tools and workflow">
+        <div>
+          <div class="tool-group-label" data-i18n="tools-design-label">Design &amp; Layout</div>
+          <p class="tool-group-value" data-i18n="tools-design-val">Canva (primary), Adobe Illustrator &amp; Photoshop (as needed)</p>
+        </div>
+        <div>
+          <div class="tool-group-label" data-i18n="tools-video-label">Photo &amp; Video</div>
+          <p class="tool-group-value" data-i18n="tools-video-val">CapCut &amp; Lightroom (primary), Premiere Pro (as needed)</p>
+        </div>
+        <div>
+          <div class="tool-group-label" data-i18n="tools-ai-label">AI Workflow Support</div>
+          <p class="tool-group-value" data-i18n="tools-ai-val">Gemini (Google Flow / Veo, TTS), Claude, ChatGPT</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE PROJECTS / INDEPENDENT CHANNELS — FRAMELESS -->
+    <div class="section-header" id="side" data-aos="fade-right">
+      <h2 data-i18n="side-title">Side Channels</h2>
+      <span class="section-tag" data-i18n="side-tag">Personal Projects</span>
+    </div>
+
+    <section aria-labelledby="side" data-aos="fade-up">
+      <ul class="side-list" role="list">
+        <li class="side-row">
+          <div>
+            <div class="side-meta" data-i18n="side-auto-meta">Automotive Photography</div>
+            <div class="side-handle">@crz4ya</div>
+            <p class="side-desc" data-i18n="side-auto-desc">Spotting interesting cars on the street, then shooting, editing, and publishing them.</p>
+          </div>
+          <span class="side-link" data-i18n="side-cta-ig">Instagram: @crz4ya</span>
+        </li>
+        <li class="side-row">
+          <div>
+            <div class="side-meta" data-i18n="side-edu-meta">Graphic Design Education</div>
+            <div class="side-handle">@ajarindongdan</div>
+            <p class="side-desc" data-i18n="side-edu-desc">Sharing practical tips and tricks around graphic design.</p>
+          </div>
+          <span class="side-link" data-i18n="side-cta-edu">Instagram: @ajarindongdan</span>
+        </li>
+      </ul>
     </section>
 
     <!-- ABOUT & PENGALAMAN — FRAMELESS -->
@@ -1295,7 +1422,7 @@
           </div>
           <div class="case-item">
             <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
-            <span class="case-value" data-i18n="moren-case-outcome">Launched from zero to steady daily operations (including DMs &amp; comments), then handed over to a dedicated operator.</span>
+            <span class="case-value" data-i18n="moren-case-outcome">Launched from zero to steady daily operations (including DMs &amp; comments) that contributed to sales conversions, then handed over to a dedicated operator.</span>
           </div>
         </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
@@ -1389,7 +1516,7 @@
           </div>
           <div class="case-item">
             <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
-            <span class="case-value" data-i18n="mobizz-case-outcome">Independently launched and continues running the full visual system and publishing pipeline to its current state.</span>
+            <span class="case-value" data-i18n="mobizz-case-outcome">Independently launched and continues running the full visual system and publishing pipeline, contributing to sales conversions.</span>
           </div>
         </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
@@ -1479,7 +1606,7 @@
           </div>
           <div class="case-item">
             <span class="case-label" data-i18n="case-label-outcome">Outcome</span>
-            <span class="case-value" data-i18n="hobee-case-outcome">Maintained a cohesive brand, content flow, and responsive customer communication independently.</span>
+            <span class="case-value" data-i18n="hobee-case-outcome">Maintained a cohesive brand, content flow, and responsive customer handling that helped drive sales conversions.</span>
           </div>
         </div>
         <ul class="modal-scope-list" aria-label="Role and scope of work" data-i18n-aria="aria-scope-list">
@@ -1827,13 +1954,27 @@
         'case-label-outcome': 'Outcome',
         'moren-case-role': 'Creative Staff (4-person team) &mdash; End-to-End Owner from 0',
         'moren-case-challenge': 'Building an EV rental partnership brand from scratch&mdash;unifying logo, product knowledge, and social execution before handoff.',
-        'moren-case-outcome': 'Launched from zero to steady daily operations (including DMs &amp; comments), then handed over to a dedicated operator.',
+        'moren-case-outcome': 'Launched from zero to steady daily operations (including DMs &amp; comments) that contributed to sales conversions, then handed over to a dedicated operator.',
         'mobizz-case-role': 'Solo End-to-End (from 0 to current)',
         'mobizz-case-challenge': 'Establishing a new brand identity and multi-channel content workflow from scratch without a supporting team.',
-        'mobizz-case-outcome': 'Independently launched and continues running the full visual system and publishing pipeline to its current state.',
+        'mobizz-case-outcome': 'Independently launched and continues running the full visual system and publishing pipeline, contributing to sales conversions.',
         'hobee-case-role': 'Started in 4-person team &rarr; Solo Handler',
         'hobee-case-challenge': 'Keeping product brainstorming, logo, room tours, promo ideas, and direct customer handling aligned after shifting to solo ownership.',
-        'hobee-case-outcome': 'Maintained a cohesive brand, content flow, and responsive customer communication independently.',
+        'hobee-case-outcome': 'Maintained a cohesive brand, content flow, and responsive customer handling that helped drive sales conversions.',
+        'tools-design-label': 'Design &amp; Layout',
+        'tools-design-val': 'Canva (primary), Adobe Illustrator &amp; Photoshop (as needed)',
+        'tools-video-label': 'Photo &amp; Video',
+        'tools-video-val': 'CapCut &amp; Lightroom (primary), Premiere Pro (as needed)',
+        'tools-ai-label': 'AI Workflow Support',
+        'tools-ai-val': 'Gemini (Google Flow / Veo, TTS), Claude, ChatGPT',
+        'side-title': 'Side Channels',
+        'side-tag': 'Personal Projects',
+        'side-auto-meta': 'Automotive Photography',
+        'side-auto-desc': 'Spotting interesting cars on the street, then shooting, editing, and publishing them.',
+        'side-edu-meta': 'Graphic Design Education',
+        'side-edu-desc': 'Sharing practical tips and tricks around graphic design.',
+        'side-cta-ig': 'Instagram: @crz4ya',
+        'side-cta-edu': 'Instagram: @ajarindongdan',
         'modal-open-reels': 'Open Reels &#8599;'
       },
       id: {
@@ -1914,13 +2055,27 @@
         'case-label-outcome': 'Hasil',
         'moren-case-role': 'Staf Kreatif (tim 4 orang) &mdash; Pemegang End-to-End dari 0',
         'moren-case-challenge': 'Membangun brand kemitraan rental mobil listrik dari nol&mdash;menyatukan logo, product knowledge, hingga eksekusi medsos sebelum serah terima.',
-        'moren-case-outcome': 'Berjalan dari nol hingga operasional harian stabil (termasuk DM &amp; komentar), lalu diserahterimakan ke operator lain.',
+        'moren-case-outcome': 'Berjalan dari nol hingga operasional harian stabil (termasuk DM &amp; komentar) yang ikut terkonversi menjadi penjualan, lalu diserahterimakan ke operator lain.',
         'mobizz-case-role': 'Solo End-to-End (dari 0 hingga sekarang)',
         'mobizz-case-challenge': 'Membangun identitas brand baru dan alur konten lintas kanal dari nol tanpa tim pendukung.',
-        'mobizz-case-outcome': 'Berhasil meluncurkan dan terus menjalankan sistem visual serta alur tayang secara mandiri hingga kondisi sekarang.',
+        'mobizz-case-outcome': 'Berhasil meluncurkan dan terus menjalankan sistem visual serta alur tayang secara mandiri hingga ikut mendorong konversi penjualan.',
         'hobee-case-role': 'Awalnya tim 4 orang &rarr; Solo Handler',
         'hobee-case-challenge': 'Menjaga brainstorming produk, logo, room tour, ide promo, dan handling pelanggan langsung tetap selaras saat dipegang sendiri.',
-        'hobee-case-outcome': 'Menjaga konsistensi brand, alur konten, dan komunikasi pelanggan langsung secara mandiri.',
+        'hobee-case-outcome': 'Menjaga konsistensi brand, alur konten, dan komunikasi pelanggan langsung yang ikut membantu mendorong konversi penjualan.',
+        'tools-design-label': 'Desain &amp; Tata Letak',
+        'tools-design-val': 'Canva (utama), Adobe Illustrator &amp; Photoshop (sesuai kebutuhan)',
+        'tools-video-label': 'Foto &amp; Video',
+        'tools-video-val': 'CapCut &amp; Lightroom (utama), Premiere Pro (sesuai kebutuhan)',
+        'tools-ai-label': 'Pendukung Workflow AI',
+        'tools-ai-val': 'Gemini (Google Flow / Veo, TTS), Claude, ChatGPT',
+        'side-title': 'Kanal Sampingan',
+        'side-tag': 'Proyek Personal',
+        'side-auto-meta': 'Fotografi Otomotif',
+        'side-auto-desc': 'Memotret mobil-mobil menarik yang ditemui di jalan, mulai dari ambil gambar, editing, sampai posting.',
+        'side-edu-meta': 'Edukasi Desain Grafis',
+        'side-edu-desc': 'Berbagi tips dan trik praktis seputar desain grafis.',
+        'side-cta-ig': 'Instagram: @crz4ya',
+        'side-cta-edu': 'Instagram: @ajarindongdan',
         'modal-open-reels': 'Buka Reels &#8599;'
       }
     };
